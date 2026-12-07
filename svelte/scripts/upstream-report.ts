@@ -51,8 +51,14 @@ const readItems = (ref: string): string[] => {
 
 const exists = (path: string) => existsSync(join(REPO_ROOT, path));
 
+/** Examples whose name starts with no item: the item whose docs page shows them. */
+const EXAMPLE_ITEMS: Record<string, string> = {
+  "frame-source-demo": "use-demo-signal",
+};
+
 /** The registry item an example belongs to: the longest item name it starts with. */
 const itemForExample = (name: string, items: string[]) =>
+  EXAMPLE_ITEMS[name] ??
   items
     .filter((item) => name === item || name.startsWith(`${item}-`))
     .toSorted((a, b) => b.length - a.length)[0];
