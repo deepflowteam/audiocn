@@ -230,6 +230,111 @@
       ]
     },
     {
+      "name": "use-gain-node",
+      "type": "registry:hook",
+      "title": "useGainNode",
+      "description": "A gain node on the shared AudioContext, wired from an input to a destination, with click-free level changes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-gain-node.svelte.ts",
+          "target": "use-gain-node.svelte.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/lib/registry/hooks/use-gain-node.core.ts",
+          "target": "use-gain-node.core.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-audio-analyser",
+      "type": "registry:hook",
+      "title": "useAudioAnalyser",
+      "description": "Meter and visual frame sources from a MediaStream, media element or AudioNode, using the Web Audio AnalyserNode.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-audio-analyser.svelte.ts",
+          "target": "use-audio-analyser.svelte.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/lib/registry/hooks/use-audio-analyser.core.ts",
+          "target": "use-audio-analyser.core.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-audio-devices",
+      "type": "registry:hook",
+      "title": "useAudioDevices",
+      "description": "The list of audio input or output devices, with permission state and live updates when devices change.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-audio-devices.svelte.ts",
+          "target": "use-audio-devices.svelte.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/lib/registry/hooks/use-audio-devices.core.ts",
+          "target": "use-audio-devices.core.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-microphone",
+      "type": "registry:hook",
+      "title": "useMicrophone",
+      "description": "Open a microphone as a MediaStream, with browser processing off by default so meters show the real signal.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-microphone.svelte.ts",
+          "target": "use-microphone.svelte.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/lib/registry/hooks/use-microphone.core.ts",
+          "target": "use-microphone.core.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-system-audio",
+      "type": "registry:hook",
+      "title": "useSystemAudio",
+      "description": "Capture system or tab audio through the browser's screen-share picker.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-system-audio.svelte.ts",
+          "target": "use-system-audio.svelte.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/lib/registry/hooks/use-system-audio.core.ts",
+          "target": "use-system-audio.core.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-audio-config",
       "type": "registry:hook",
       "title": "useAudioConfig",
@@ -431,6 +536,122 @@
           "path": "src/lib/registry/lib/electric.ts",
           "target": "electric.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-mixer",
+      "type": "registry:hook",
+      "title": "useMixer",
+      "description": "Mixer state with no audio attached: gain, mute, solo, pan and monitor per channel, a master, persistence and a controlled mode.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-mixer.svelte.ts",
+          "target": "use-mixer.svelte.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/lib/registry/hooks/use-mixer.core.ts",
+          "target": "use-mixer.core.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-web-audio-mixer",
+      "type": "registry:hook",
+      "title": "useWebAudioMixer",
+      "description": "Binds mixer state to a Web Audio graph: per-channel gain, ducking, pan and monitor sends, a limited master bus, post-fader meters and a mixed output stream.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-analyser.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-mixer.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-web-audio-mixer.svelte.ts",
+          "target": "use-web-audio-mixer.svelte.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/lib/registry/hooks/use-web-audio-mixer.core.ts",
+          "target": "use-web-audio-mixer.core.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-audio-player",
+      "type": "registry:hook",
+      "title": "useAudioPlayer",
+      "description": "Playback state for an audio element the hook owns: status, time, duration, buffering, volume, rate and loop, plus a smooth time source.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-audio-player.svelte.ts",
+          "target": "use-audio-player.svelte.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/lib/registry/hooks/use-audio-player.core.ts",
+          "target": "use-audio-player.core.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-sound",
+      "type": "registry:hook",
+      "title": "useSound",
+      "description": "Low-latency playback of short sounds decoded into memory, with voices, looping, progress and a routable output node.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-gain-node.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-sound.svelte.ts",
+          "target": "use-sound.svelte.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/lib/registry/hooks/use-sound.core.ts",
+          "target": "use-sound.core.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-waveform-data",
+      "type": "registry:hook",
+      "title": "useWaveformData",
+      "description": "Decode an audio file, or take an AudioBuffer, and reduce it to cached waveform peaks.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-sound.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-waveform-data.svelte.ts",
+          "target": "use-waveform-data.svelte.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/lib/registry/hooks/use-waveform-data.core.ts",
+          "target": "use-waveform-data.core.ts",
+          "type": "registry:hook"
         }
       ]
     }
