@@ -99,7 +99,7 @@
 <g bind:this={ref} class={className} data-slot="knob-scale" {...restProps}>
   {#each marks as mark, index (index)}
     <line
-      class="stroke-muted-foreground/45 data-active:stroke-foreground data-major:stroke-muted-foreground data-major:data-active:stroke-foreground"
+      class="stroke-muted-foreground/45 data-major:stroke-muted-foreground data-active:stroke-foreground data-major:data-active:stroke-foreground"
       data-active={mark.tickPosition >= litFrom && mark.tickPosition <= litTo
         ? ""
         : undefined}

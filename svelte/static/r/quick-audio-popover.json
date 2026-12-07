@@ -1,0 +1,33 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "quick-audio-popover",
+	"title": "Quick Audio Popover",
+	"type": "registry:block",
+	"description": "Compact microphone and system audio controls behind one toolbar button that shows a live level.",
+	"dependencies": [
+		"phosphor-svelte@^3.1.1"
+	],
+	"devDependencies": [
+		"phosphor-svelte@^3.1.1"
+	],
+	"registryDependencies": [
+		"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/audio-device-select.json",
+		"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/bar-visualizer.json",
+		"button",
+		"field",
+		"popover",
+		"separator",
+		"switch",
+		"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-analyser.json",
+		"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-devices.json",
+		"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-microphone.json",
+		"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-system-audio.json"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\" module>\n  import type { Snippet } from \"svelte\";\n\n  export interface QuickAudioPopoverProps {\n    /** Extra content at the bottom, such as a link to full audio settings. */\n    children?: Snippet;\n    side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n    align?: \"start\" | \"center\" | \"end\";\n  }\n</script>\n\n<script lang=\"ts\">\n  import MicrophoneIcon from \"phosphor-svelte/lib/MicrophoneIcon\";\n  import MicrophoneSlashIcon from \"phosphor-svelte/lib/MicrophoneSlashIcon\";\n\n  import { useAudioAnalyser } from \"$HOOKS$/use-audio-analyser.svelte.js\";\n  import { useAudioDevices } from \"$HOOKS$/use-audio-devices.svelte.js\";\n  import { useMicrophone } from \"$HOOKS$/use-microphone.svelte.js\";\n  import { useSystemAudio } from \"$HOOKS$/use-system-audio.svelte.js\";\n  import { AudioDeviceSelect } from \"$UI$/audio-device-select/index.js\";\n  import { BarVisualizer } from \"$UI$/bar-visualizer/index.js\";\n  import { Button } from \"$UI$/button/index.js\";\n  import * as Field from \"$UI$/field/index.js\";\n  import * as Popover from \"$UI$/popover/index.js\";\n  import { Separator } from \"$UI$/separator/index.js\";\n  import { Switch } from \"$UI$/switch/index.js\";\n\n  let {\n    children,\n    side = \"bottom\",\n    align = \"center\",\n  }: QuickAudioPopoverProps = $props();\n\n  const systemAudioId = $props.id();\n  const devices = useAudioDevices();\n  let deviceId = $state<string | null>(null);\n  let muted = $state(false);\n  const microphone = useMicrophone(() => ({ deviceId }));\n  const analyser = useAudioAnalyser(\n    () => microphone.stream,\n    () => ({ enabled: !muted })\n  );\n  const system = useSystemAudio();\n  const live = $derived(microphone.status === \"active\" && !muted);\n</script>\n\n<Popover.Root>\n  <Popover.Trigger>\n    {#snippet child({ props })}\n      <Button\n        {...props}\n        aria-label={live ? \"Audio: microphone live\" : \"Audio settings\"}\n        variant=\"outline\"\n      >\n        {#if live}\n          <MicrophoneIcon data-icon=\"inline-start\" />\n        {:else}\n          <MicrophoneSlashIcon data-icon=\"inline-start\" />\n        {/if}\n        <BarVisualizer\n          aria-hidden=\"true\"\n          barCount={5}\n          class=\"h-4 w-8 text-foreground [--bar-gap:2px] [--bar-width:3px]\"\n          minLevel={0.15}\n          source={live ? analyser.visual : null}\n        />\n      </Button>\n    {/snippet}\n  </Popover.Trigger>\n  <Popover.Content {align} class=\"w-80\" {side}>\n    <Popover.Header>\n      <Popover.Title>Audio</Popover.Title>\n      <Popover.Description>Microphone and system audio.</Popover.Description>\n    </Popover.Header>\n    <Field.Group>\n      <Field.Field>\n        <Field.Label>Microphone</Field.Label>\n        <AudioDeviceSelect\n          devices={devices.devices}\n          loading={devices.isLoading}\n          onRequestPermission={() => devices.requestPermission()}\n          onValueChange={(id) => (deviceId = id)}\n          permission={devices.permission === \"unsupported\"\n            ? \"denied\"\n            : devices.permission}\n          value={deviceId}\n        />\n      </Field.Field>\n      <div class=\"flex gap-2\">\n        <Button\n          class=\"flex-1\"\n          onclick={microphone.status === \"active\"\n            ? microphone.stop\n            : microphone.start}\n          size=\"sm\"\n          variant=\"outline\"\n        >\n          {microphone.status === \"active\" ? \"Turn off\" : \"Turn on\"}\n        </Button>\n        <Button\n          class=\"flex-1\"\n          disabled={microphone.status !== \"active\"}\n          onclick={() => (muted = !muted)}\n          size=\"sm\"\n          variant={muted ? \"destructive\" : \"outline\"}\n        >\n          {muted ? \"Unmute\" : \"Mute\"}\n        </Button>\n      </div>\n      <Separator />\n      <Field.Field orientation=\"horizontal\">\n        <Field.Label for={systemAudioId}>System audio</Field.Label>\n        <Switch\n          bind:checked={\n            () => system.status === \"active\",\n            (checked) => (checked ? system.start() : system.stop())\n          }\n          disabled={!system.isSupported}\n          id={systemAudioId}\n        />\n      </Field.Field>\n      {@render children?.()}\n    </Field.Group>\n  </Popover.Content>\n</Popover.Root>\n",
+			"type": "registry:component",
+			"target": "quick-audio-popover/quick-audio-popover.svelte"
+		}
+	]
+}

@@ -1848,6 +1848,137 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "system-audio-mixer",
+      "type": "registry:block",
+      "title": "System Audio Mixer",
+      "description": "The complete mixer: microphone, system audio, music and sound pads with meters, faders, mute, solo, monitor and ducking, a limited master and a mixed output stream, all running on Web Audio.",
+      "dependencies": [
+        "phosphor-svelte@^3.1.1"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/audio-device-select.json",
+        "button",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/channel-strip.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/channel-toggle.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/fader.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/level-meter.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/mixer.json",
+        "popover",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/sound-pad.json",
+        "switch",
+        "tabs",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-devices.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-player.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-gain-node.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-microphone.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-mixer.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-sound.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-system-audio.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-web-audio-mixer.json"
+      ],
+      "categories": [
+        "mixer"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/blocks/system-audio-mixer/microphone-channel.svelte",
+          "target": "system-audio-mixer/microphone-channel.svelte",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/registry/blocks/system-audio-mixer/mixer-master-strip.svelte",
+          "target": "system-audio-mixer/mixer-master-strip.svelte",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/registry/blocks/system-audio-mixer/mixer-pad.svelte",
+          "target": "system-audio-mixer/mixer-pad.svelte",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/registry/blocks/system-audio-mixer/mixer-source-strip.svelte",
+          "target": "system-audio-mixer/mixer-source-strip.svelte",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/registry/blocks/system-audio-mixer/system-audio-mixer.svelte",
+          "target": "system-audio-mixer/system-audio-mixer.svelte",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "quick-audio-popover",
+      "type": "registry:block",
+      "title": "Quick Audio Popover",
+      "description": "Compact microphone and system audio controls behind one toolbar button that shows a live level.",
+      "dependencies": [
+        "phosphor-svelte@^3.1.1"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/audio-device-select.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/bar-visualizer.json",
+        "button",
+        "field",
+        "popover",
+        "separator",
+        "switch",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-analyser.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-devices.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-microphone.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-system-audio.json"
+      ],
+      "categories": [
+        "microphone"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/blocks/quick-audio-popover/quick-audio-popover.svelte",
+          "target": "quick-audio-popover/quick-audio-popover.svelte",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "soundboard",
+      "type": "registry:block",
+      "title": "Soundboard",
+      "description": "A grid of sound pads with global hotkeys, per-pad mode and volume in a context menu, master volume, stop all, and drag-and-drop to add sounds.",
+      "dependencies": [
+        "phosphor-svelte@^3.1.1"
+      ],
+      "registryDependencies": [
+        "alert",
+        "button",
+        "context-menu",
+        "empty",
+        "label",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/sound-pad.json",
+        "switch",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-gain-node.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-sound.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/volume-control.json"
+      ],
+      "categories": [
+        "sounds"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/blocks/soundboard/soundboard-pad.svelte",
+          "target": "soundboard/soundboard-pad.svelte",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/registry/blocks/soundboard/soundboard.svelte",
+          "target": "soundboard/soundboard.svelte",
+          "type": "registry:component"
+        }
+      ]
     }
   ],
   "name": "audiocn"
