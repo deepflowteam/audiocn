@@ -1,0 +1,18 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "use-level",
+	"title": "useLevel",
+	"type": "registry:hook",
+	"description": "Read a meter source into React state at a low rate, for labels and conditional UI.",
+	"registryDependencies": [
+		"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+		"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json"
+	],
+	"files": [
+		{
+			"content": "import { untrack } from \"svelte\";\n\nimport { useFrameSource } from \"$HOOKS$/use-frame-source.svelte.js\";\nimport { SILENCE_DB } from \"$LIB$/audio/decibels.js\";\nimport type {\n  FrameSource,\n  MeterFrame,\n  MeterZone,\n  MeterZoneName,\n} from \"$LIB$/audio/types.js\";\nimport { DEFAULT_ZONES, zoneForDb } from \"$LIB$/audio/zones.js\";\n\nconst DEFAULT_INTERVAL_MS = 250;\n\nexport interface UseLevelOptions {\n  /** How often the state updates. Default 250 ms. */\n  intervalMs?: number;\n  /** A channel index, or `max` for the loudest channel. Default `max`. */\n  channel?: number | \"max\";\n  /** Zones used for `zone`. */\n  zones?: MeterZone[];\n  enabled?: boolean;\n}\n\nexport interface LevelState {\n  readonly peakDb: number;\n  readonly rmsDb: number | undefined;\n  readonly zone: MeterZoneName;\n}\n\nconst pickChannel = (frame: MeterFrame, channel: number | \"max\") => {\n  if (channel !== \"max\") {\n    return frame.channels[channel];\n  }\n  let [loudest] = frame.channels;\n  for (const level of frame.channels) {\n    if (!loudest || level.peakDb > loudest.peakDb) {\n      loudest = level;\n    }\n  }\n  return loudest;\n};\n\n/**\n * Reads a meter source into reactive state at a low rate. Use it for labels\n * and conditional UI, not for drawing meters. Pass the source and the options\n * as getters so they stay live: `useLevel(() => source, () => ({ channel }))`.\n */\nexport const useLevel = (\n  source: () => FrameSource<MeterFrame> | null | undefined,\n  options: () => UseLevelOptions = () => ({})\n): LevelState => {\n  let latest: MeterFrame | null = null;\n  let level = $state.raw<{ peakDb: number; rmsDb: number | undefined }>({\n    peakDb: SILENCE_DB,\n    rmsDb: undefined,\n  });\n\n  const enabled = $derived(options().enabled ?? true);\n  const intervalMs = $derived(options().intervalMs ?? DEFAULT_INTERVAL_MS);\n\n  useFrameSource(\n    source,\n    (frame) => {\n      latest = frame;\n    },\n    { enabled: () => enabled }\n  );\n\n  // Reads `channel` when it samples, so an inline option doesn't restart the\n  // timer.\n  const sample = () => {\n    const frame = latest;\n    if (!frame) {\n      return;\n    }\n    const picked = pickChannel(frame, options().channel ?? \"max\");\n    const peakDb = picked?.peakDb ?? SILENCE_DB;\n    const rmsDb = picked?.rmsDb;\n    if (level.peakDb !== peakDb || level.rmsDb !== rmsDb) {\n      level = { peakDb, rmsDb };\n    }\n  };\n\n  $effect(() => {\n    const on = enabled;\n    const interval = intervalMs;\n    return untrack(() => {\n      if (!on) {\n        return;\n      }\n      const timer = setInterval(() => {\n        sample();\n      }, interval);\n      return () => {\n        clearInterval(timer);\n      };\n    });\n  });\n\n  // Derived from the zones as they are now, so new zones apply even while the\n  // level holds still.\n  const zone = $derived(\n    zoneForDb(level.peakDb, options().zones ?? DEFAULT_ZONES)\n  );\n\n  return {\n    get peakDb() {\n      return level.peakDb;\n    },\n    get rmsDb() {\n      return level.rmsDb;\n    },\n    get zone() {\n      return zone;\n    },\n  };\n};\n",
+			"type": "registry:hook",
+			"target": "use-level.svelte.ts"
+		}
+	]
+}

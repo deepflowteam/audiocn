@@ -22,6 +22,18 @@
 		"relativeUrl": "use-frame-source.json"
 	},
 	{
+		"name": "use-level",
+		"title": "useLevel",
+		"type": "registry:hook",
+		"description": "Read a meter source into React state at a low rate, for labels and conditional UI.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json"
+		],
+		"relativeUrl": "use-level.json"
+	},
+	{
 		"name": "use-clip-hold",
 		"title": "useClipHold",
 		"type": "registry:hook",
@@ -189,6 +201,21 @@
 		"relativeUrl": "level-meter.json"
 	},
 	{
+		"name": "bar-visualizer",
+		"title": "Bar Visualizer",
+		"type": "registry:ui",
+		"description": "A row of bars driven by frequency bands, with idle, loading and mirrored modes. Bars paint without re-rendering React.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-reduced-motion.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-visibility.json"
+		],
+		"relativeUrl": "bar-visualizer.json"
+	},
+	{
 		"name": "electric",
 		"title": "Electric drawing",
 		"type": "registry:lib",
@@ -198,6 +225,65 @@
 			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json"
 		],
 		"relativeUrl": "electric.json"
+	},
+	{
+		"name": "electric-bar-visualizer",
+		"title": "Electric Bar Visualizer",
+		"type": "registry:ui",
+		"description": "Frequency-band bars drawn as crackling filaments, with arcs between loud neighbours and sparks on sudden rises. Takes its colour from the theme.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/electric.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-reduced-motion.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-visibility.json"
+		],
+		"relativeUrl": "electric-bar-visualizer.json"
+	},
+	{
+		"name": "electric-waveform",
+		"title": "Electric Waveform",
+		"type": "registry:ui",
+		"description": "One electric line across the width: a crackling, white-hot trace with a tall glow, forks off the peaks and sparks. Follows the frequency bands as a smooth wave, or the signal itself like an oscilloscope.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/electric.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-reduced-motion.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-visibility.json"
+		],
+		"relativeUrl": "electric-waveform.json"
+	},
+	{
+		"name": "smooth-waveform",
+		"title": "Smooth Waveform",
+		"type": "registry:ui",
+		"description": "One clean line across the width that follows the sound, as a smooth wave shaped by the frequency bands or a triggered oscilloscope trace.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-reduced-motion.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-visibility.json"
+		],
+		"relativeUrl": "smooth-waveform.json"
+	},
+	{
+		"name": "live-waveform",
+		"title": "Live Waveform",
+		"type": "registry:ui",
+		"description": "A canvas waveform of a live signal: scrolling level history or the current frame, as bars, a mirrored shape or a line.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-reduced-motion.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-visibility.json"
+		],
+		"relativeUrl": "live-waveform.json"
 	},
 	{
 		"name": "use-mixer",
@@ -259,5 +345,19 @@
 			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-sound.json"
 		],
 		"relativeUrl": "use-waveform-data.json"
+	},
+	{
+		"name": "spectrum",
+		"title": "Spectrum",
+		"type": "registry:ui",
+		"description": "A frequency spectrum analyser drawn on canvas as bars, a line or an area, with peak hold, a grid and frequency and level axes.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-reduced-motion.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-visibility.json"
+		],
+		"relativeUrl": "spectrum.json"
 	}
 ]

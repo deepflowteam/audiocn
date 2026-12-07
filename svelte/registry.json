@@ -146,6 +146,24 @@
       ]
     },
     {
+      "name": "use-level",
+      "type": "registry:hook",
+      "title": "useLevel",
+      "description": "Read a meter source into React state at a low rate, for labels and conditional UI.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-level.svelte.ts",
+          "target": "use-level.svelte.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-clip-hold",
       "type": "registry:hook",
       "title": "useClipHold",
@@ -523,6 +541,37 @@
       ]
     },
     {
+      "name": "bar-visualizer",
+      "type": "registry:ui",
+      "title": "Bar Visualizer",
+      "description": "A row of bars driven by frequency bands, with idle, loading and mirrored modes. Bars paint without re-rendering React.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-reduced-motion.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-visibility.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/bar-visualizer/bar-visualizer.svelte",
+          "target": "bar-visualizer/bar-visualizer.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/bar-visualizer/index.ts",
+          "target": "bar-visualizer/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/bar-visualizer/painter.ts",
+          "target": "bar-visualizer/painter.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "electric",
       "type": "registry:lib",
       "title": "Electric drawing",
@@ -536,6 +585,129 @@
           "path": "src/lib/registry/lib/electric.ts",
           "target": "electric.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "electric-bar-visualizer",
+      "type": "registry:ui",
+      "title": "Electric Bar Visualizer",
+      "description": "Frequency-band bars drawn as crackling filaments, with arcs between loud neighbours and sparks on sudden rises. Takes its colour from the theme.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/electric.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-reduced-motion.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-visibility.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/electric-bar-visualizer/electric-bar-visualizer.svelte",
+          "target": "electric-bar-visualizer/electric-bar-visualizer.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/electric-bar-visualizer/index.ts",
+          "target": "electric-bar-visualizer/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/electric-bar-visualizer/painter.ts",
+          "target": "electric-bar-visualizer/painter.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "electric-waveform",
+      "type": "registry:ui",
+      "title": "Electric Waveform",
+      "description": "One electric line across the width: a crackling, white-hot trace with a tall glow, forks off the peaks and sparks. Follows the frequency bands as a smooth wave, or the signal itself like an oscilloscope.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/electric.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-reduced-motion.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-visibility.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/electric-waveform/electric-waveform.svelte",
+          "target": "electric-waveform/electric-waveform.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/electric-waveform/index.ts",
+          "target": "electric-waveform/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/electric-waveform/painter.ts",
+          "target": "electric-waveform/painter.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "smooth-waveform",
+      "type": "registry:ui",
+      "title": "Smooth Waveform",
+      "description": "One clean line across the width that follows the sound, as a smooth wave shaped by the frequency bands or a triggered oscilloscope trace.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-reduced-motion.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-visibility.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/smooth-waveform/index.ts",
+          "target": "smooth-waveform/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/smooth-waveform/painter.ts",
+          "target": "smooth-waveform/painter.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/smooth-waveform/smooth-waveform.svelte",
+          "target": "smooth-waveform/smooth-waveform.svelte",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "live-waveform",
+      "type": "registry:ui",
+      "title": "Live Waveform",
+      "description": "A canvas waveform of a live signal: scrolling level history or the current frame, as bars, a mirrored shape or a line.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-reduced-motion.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-visibility.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/live-waveform/index.ts",
+          "target": "live-waveform/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/live-waveform/live-waveform.svelte",
+          "target": "live-waveform/live-waveform.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/live-waveform/painter.ts",
+          "target": "live-waveform/painter.ts",
+          "type": "registry:ui"
         }
       ]
     },
@@ -652,6 +824,56 @@
           "path": "src/lib/registry/hooks/use-waveform-data.core.ts",
           "target": "use-waveform-data.core.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "spectrum",
+      "type": "registry:ui",
+      "title": "Spectrum",
+      "description": "A frequency spectrum analyser drawn on canvas as bars, a line or an area, with peak hold, a grid and frequency and level axes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-reduced-motion.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-visibility.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/spectrum/context.ts",
+          "target": "spectrum/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/spectrum/index.ts",
+          "target": "spectrum/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/spectrum/painter.ts",
+          "target": "spectrum/painter.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/spectrum/spectrum-canvas.svelte",
+          "target": "spectrum/spectrum-canvas.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/spectrum/spectrum-frequency-axis.svelte",
+          "target": "spectrum/spectrum-frequency-axis.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/spectrum/spectrum-level-axis.svelte",
+          "target": "spectrum/spectrum-level-axis.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/spectrum/spectrum.svelte",
+          "target": "spectrum/spectrum.svelte",
+          "type": "registry:ui"
         }
       ]
     }
