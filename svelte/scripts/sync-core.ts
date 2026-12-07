@@ -119,6 +119,11 @@ const listJobs = (): CopyJob[] => {
     source: join(REPO_ROOT, "lib/electric.ts"),
     target: join(TARGET_ROOT, "electric.ts"),
   });
+  // Docs only, not in the registry: the synthesised audio the examples play.
+  jobs.push({
+    source: join(REPO_ROOT, "lib/docs/demo-audio.ts"),
+    target: join(SVELTE_ROOT, "src/lib/examples/_shared/demo-audio.ts"),
+  });
   for (const [name, head] of Object.entries(HOOK_HEADS)) {
     const { cutBefore, expose } =
       typeof head === "string" ? { cutBefore: head, expose: undefined } : head;
