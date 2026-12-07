@@ -5,6 +5,7 @@
 
 /* Theme tokens copied from the root app/globals.css (stone base, audiocn meter colours). */
 :root {
+  --font-doto: "Doto", monospace;
   --meter-ok-foreground: color-mix(in oklch, var(--meter-ok), black 40%);
   --meter-warn-foreground: color-mix(in oklch, var(--meter-warn), black 40%);
   --meter-clip-foreground: color-mix(in oklch, var(--meter-clip), black 40%);

@@ -3,6 +3,8 @@
  * audiocn relies on, which bits-ui has no counterpart for. The component
  * renders the elements and spreads the attributes and handlers from here.
  *
+ * The same file sits next to every audiocn number field; keep the copies identical.
+ *
  * The value is controlled: `value` is what the field shows, and
  * `onValueChange` proposes the next one.
  *
