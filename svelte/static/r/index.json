@@ -286,6 +286,80 @@
 		"relativeUrl": "live-waveform.json"
 	},
 	{
+		"name": "fader",
+		"title": "Fader",
+		"type": "registry:ui",
+		"description": "A volume fader in decibels: linear or console taper, detents, a scale, reset, an editable value, silence at the bottom, horizontal or vertical.",
+		"dependencies": [
+			"bits-ui",
+			"tailwind-variants"
+		],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/db-scale.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json"
+		],
+		"relativeUrl": "fader.json"
+	},
+	{
+		"name": "knob",
+		"title": "Knob",
+		"type": "registry:ui",
+		"description": "A rotary control drawn in SVG, with vertical, horizontal or circular dragging, fine adjustment, reset, a bipolar origin, an optional click sound and a volume dial skin with a numbered scale and an aluminium cap, and a mini aluminium cap for small knobs.",
+		"dependencies": [
+			"tailwind-variants"
+		],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json"
+		],
+		"relativeUrl": "knob.json"
+	},
+	{
+		"name": "pan-control",
+		"title": "Pan Control",
+		"type": "registry:ui",
+		"description": "Left and right balance with a fill from the centre, a centre detent and reset.",
+		"dependencies": [
+			"bits-ui",
+			"tailwind-variants"
+		],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json"
+		],
+		"relativeUrl": "pan-control.json"
+	},
+	{
+		"name": "channel-toggle",
+		"title": "Channel Toggle",
+		"type": "registry:ui",
+		"description": "Mute, solo and monitor toggle buttons with their own pressed colours.",
+		"dependencies": [
+			"bits-ui",
+			"tailwind-variants"
+		],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json"
+		],
+		"relativeUrl": "channel-toggle.json"
+	},
+	{
+		"name": "volume-control",
+		"title": "Volume Control",
+		"type": "registry:ui",
+		"description": "A 0..1 volume slider with a mute button and a perceptual curve, for players.",
+		"dependencies": [
+			"bits-ui"
+		],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json"
+		],
+		"relativeUrl": "volume-control.json"
+	},
+	{
 		"name": "audio-device-select",
 		"title": "Audio Device Select",
 		"type": "registry:ui",

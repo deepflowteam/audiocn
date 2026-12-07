@@ -1,0 +1,51 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "channel-toggle",
+	"title": "Channel Toggle",
+	"type": "registry:ui",
+	"description": "Mute, solo and monitor toggle buttons with their own pressed colours.",
+	"dependencies": [
+		"bits-ui",
+		"tailwind-variants"
+	],
+	"devDependencies": [
+		"bits-ui@^2.22.0",
+		"@internationalized/date@^3.12.4",
+		"tailwind-variants@^3.3.1"
+	],
+	"registryDependencies": [
+		"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\" module>\n  import type { Toggle as TogglePrimitive } from \"bits-ui\";\n\n  import type { ChannelToggleVariants } from \"./variants.js\";\n\n  export type ChannelToggleProps = Omit<\n    TogglePrimitive.RootProps,\n    \"pressed\" | \"onPressedChange\"\n  > &\n    ChannelToggleVariants & {\n      /** Controlled pressed state. */\n      pressed?: boolean;\n      /** Pressed state on mount, when uncontrolled. Default false. */\n      defaultPressed?: boolean;\n      onPressedChange?: (pressed: boolean) => void;\n    };\n</script>\n\n<script lang=\"ts\">\n  import { Toggle } from \"bits-ui\";\n  import { untrack } from \"svelte\";\n\n  import { useAudioConfig } from \"$HOOKS$/use-audio-config.svelte.js\";\n  import { cn } from \"$UTILS$.js\";\n\n  import { channelToggleVariants } from \"./variants.js\";\n\n  let {\n    pressed: pressedProp,\n    defaultPressed = false,\n    onPressedChange,\n    tone = \"neutral\",\n    variant = \"default\",\n    size = \"default\",\n    disabled,\n    ref = $bindable(null),\n    class: className,\n    ...restProps\n  }: ChannelToggleProps = $props();\n\n  const config = useAudioConfig();\n  let uncontrolled = $state(untrack(() => defaultPressed));\n  const pressed = $derived(pressedProp ?? uncontrolled);\n\n  const setPressed = (next: boolean) => {\n    if (pressedProp === undefined) {\n      uncontrolled = next;\n    }\n    onPressedChange?.(next);\n  };\n</script>\n\n<!-- `data-pressed` is Base UI's pressed state, which the tone classes style. -->\n<Toggle.Root\n  bind:ref\n  bind:pressed={() => pressed, setPressed}\n  class={cn(channelToggleVariants({ size, tone, variant }), className)}\n  data-pressed={pressed ? \"\" : undefined}\n  data-slot=\"channel-toggle\"\n  data-tone={tone}\n  disabled={disabled ?? config.disabled}\n  {...restProps}\n/>\n",
+			"type": "registry:ui",
+			"target": "channel-toggle/channel-toggle.svelte"
+		},
+		{
+			"content": "import Root from \"./channel-toggle.svelte\";\nimport type { ChannelToggleProps } from \"./channel-toggle.svelte\";\nimport MonitorToggle from \"./monitor-toggle.svelte\";\nimport MuteToggle from \"./mute-toggle.svelte\";\nimport SoloToggle from \"./solo-toggle.svelte\";\n\nexport { channelToggleVariants } from \"./variants.js\";\nexport type { ChannelToggleVariants } from \"./variants.js\";\nexport type { ChannelToggleProps };\nexport type ChannelTogglePresetProps = Omit<ChannelToggleProps, \"tone\">;\n\nexport { MonitorToggle, MuteToggle, Root, Root as ChannelToggle, SoloToggle };\n",
+			"type": "registry:ui",
+			"target": "channel-toggle/index.ts"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import ChannelToggle from \"./channel-toggle.svelte\";\n  import type { ChannelToggleProps } from \"./channel-toggle.svelte\";\n\n  let {\n    ref = $bindable(null),\n    ...restProps\n  }: Omit<ChannelToggleProps, \"tone\"> = $props();\n</script>\n\n<ChannelToggle\n  bind:ref\n  aria-label=\"Monitor\"\n  data-slot=\"monitor-toggle\"\n  tone=\"monitor\"\n  {...restProps}\n/>\n",
+			"type": "registry:ui",
+			"target": "channel-toggle/monitor-toggle.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import ChannelToggle from \"./channel-toggle.svelte\";\n  import type { ChannelToggleProps } from \"./channel-toggle.svelte\";\n\n  let {\n    ref = $bindable(null),\n    ...restProps\n  }: Omit<ChannelToggleProps, \"tone\"> = $props();\n</script>\n\n<ChannelToggle\n  bind:ref\n  aria-label=\"Mute\"\n  data-slot=\"mute-toggle\"\n  tone=\"mute\"\n  {...restProps}\n/>\n",
+			"type": "registry:ui",
+			"target": "channel-toggle/mute-toggle.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import ChannelToggle from \"./channel-toggle.svelte\";\n  import type { ChannelToggleProps } from \"./channel-toggle.svelte\";\n\n  let {\n    ref = $bindable(null),\n    ...restProps\n  }: Omit<ChannelToggleProps, \"tone\"> = $props();\n</script>\n\n<ChannelToggle\n  bind:ref\n  aria-label=\"Solo\"\n  data-slot=\"solo-toggle\"\n  tone=\"solo\"\n  {...restProps}\n/>\n",
+			"type": "registry:ui",
+			"target": "channel-toggle/solo-toggle.svelte"
+		},
+		{
+			"content": "import { tv } from \"tailwind-variants\";\nimport type { VariantProps } from \"tailwind-variants\";\n\nexport const channelToggleVariants = tv({\n  base: \"group/channel-toggle inline-flex shrink-0 items-center justify-center gap-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5\",\n  defaultVariants: {\n    size: \"default\",\n    tone: \"neutral\",\n    variant: \"default\",\n  },\n  variants: {\n    size: {\n      default: \"h-7 min-w-7 px-1.5\",\n      icon: \"size-7\",\n      lg: \"h-8 min-w-8 px-2\",\n      sm: \"h-6 min-w-6 px-1\",\n    },\n    tone: {\n      monitor:\n        \"data-pressed:border-channel-monitor/40 data-pressed:bg-channel-monitor/15 data-pressed:text-channel-monitor-foreground\",\n      mute: \"data-pressed:border-channel-mute/40 data-pressed:bg-channel-mute/15 data-pressed:text-channel-mute-foreground\",\n      neutral: \"data-pressed:bg-foreground data-pressed:text-background\",\n      solo: \"data-pressed:border-channel-solo/50 data-pressed:bg-channel-solo/20 data-pressed:text-channel-solo-foreground\",\n    },\n    variant: {\n      default: \"bg-muted text-muted-foreground hover:text-foreground\",\n      ghost: \"text-muted-foreground hover:bg-muted hover:text-foreground\",\n      outline:\n        \"border border-border bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground\",\n    },\n  },\n});\n\nexport type ChannelToggleVariants = VariantProps<typeof channelToggleVariants>;\n",
+			"type": "registry:ui",
+			"target": "channel-toggle/variants.ts"
+		}
+	]
+}

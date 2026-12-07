@@ -712,6 +712,290 @@
       ]
     },
     {
+      "name": "fader",
+      "type": "registry:ui",
+      "title": "Fader",
+      "description": "A volume fader in decibels: linear or console taper, detents, a scale, reset, an editable value, silence at the bottom, horizontal or vertical.",
+      "dependencies": [
+        "bits-ui",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/db-scale.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/fader/context.ts",
+          "target": "fader/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/fader/fader-label.svelte",
+          "target": "fader/fader-label.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/fader/fader-range.svelte",
+          "target": "fader/fader-range.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/fader/fader-reset.svelte",
+          "target": "fader/fader-reset.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/fader/fader-scale.svelte",
+          "target": "fader/fader-scale.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/fader/fader-thumb.svelte",
+          "target": "fader/fader-thumb.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/fader/fader-track.svelte",
+          "target": "fader/fader-track.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/fader/fader-value.svelte",
+          "target": "fader/fader-value.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/fader/fader.svelte",
+          "target": "fader/fader.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/fader/index.ts",
+          "target": "fader/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/fader/slider-press.ts",
+          "target": "fader/slider-press.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "knob",
+      "type": "registry:ui",
+      "title": "Knob",
+      "description": "A rotary control drawn in SVG, with vertical, horizontal or circular dragging, fine adjustment, reset, a bipolar origin, an optional click sound and a volume dial skin with a numbered scale and an aluminium cap, and a mini aluminium cap for small knobs.",
+      "dependencies": [
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/knob/context.ts",
+          "target": "knob/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/knob/dial-provider.svelte",
+          "target": "knob/dial-provider.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/knob/index.ts",
+          "target": "knob/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/knob/knob-cap.svelte",
+          "target": "knob/knob-cap.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/knob/knob-dial.svelte",
+          "target": "knob/knob-dial.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/knob/knob-label.svelte",
+          "target": "knob/knob-label.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/knob/knob-pointer.svelte",
+          "target": "knob/knob-pointer.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/knob/knob-range.svelte",
+          "target": "knob/knob-range.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/knob/knob-scale.svelte",
+          "target": "knob/knob-scale.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/knob/knob-track.svelte",
+          "target": "knob/knob-track.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/knob/knob-value-input.svelte",
+          "target": "knob/knob-value-input.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/knob/knob-value.svelte",
+          "target": "knob/knob-value.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/knob/knob.svelte",
+          "target": "knob/knob.svelte",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pan-control",
+      "type": "registry:ui",
+      "title": "Pan Control",
+      "description": "Left and right balance with a fill from the centre, a centre detent and reset.",
+      "dependencies": [
+        "bits-ui",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/pan-control/format.ts",
+          "target": "pan-control/format.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/pan-control/index.ts",
+          "target": "pan-control/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/pan-control/pan-control.svelte",
+          "target": "pan-control/pan-control.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/pan-control/slider-press.ts",
+          "target": "pan-control/slider-press.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "channel-toggle",
+      "type": "registry:ui",
+      "title": "Channel Toggle",
+      "description": "Mute, solo and monitor toggle buttons with their own pressed colours.",
+      "dependencies": [
+        "bits-ui",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/channel-toggle/channel-toggle.svelte",
+          "target": "channel-toggle/channel-toggle.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-toggle/index.ts",
+          "target": "channel-toggle/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-toggle/monitor-toggle.svelte",
+          "target": "channel-toggle/monitor-toggle.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-toggle/mute-toggle.svelte",
+          "target": "channel-toggle/mute-toggle.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-toggle/solo-toggle.svelte",
+          "target": "channel-toggle/solo-toggle.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-toggle/variants.ts",
+          "target": "channel-toggle/variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "volume-control",
+      "type": "registry:ui",
+      "title": "Volume Control",
+      "description": "A 0..1 volume slider with a mute button and a perceptual curve, for players.",
+      "dependencies": [
+        "bits-ui"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/volume-control/context.ts",
+          "target": "volume-control/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/volume-control/index.ts",
+          "target": "volume-control/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/volume-control/slider-press.ts",
+          "target": "volume-control/slider-press.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/volume-control/volume-control-mute.svelte",
+          "target": "volume-control/volume-control-mute.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/volume-control/volume-control-slider.svelte",
+          "target": "volume-control/volume-control-slider.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/volume-control/volume-control-value.svelte",
+          "target": "volume-control/volume-control-value.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/volume-control/volume-control.svelte",
+          "target": "volume-control/volume-control.svelte",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "audio-device-select",
       "type": "registry:ui",
       "title": "Audio Device Select",
