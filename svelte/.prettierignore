@@ -8,6 +8,7 @@ pnpm-lock.yaml
 # Synced byte for byte from upstream by scripts/sync-core.ts
 src/lib/registry/lib
 src/lib/registry/hooks/*.core.ts
+src/lib/examples/_shared/demo-audio.ts
 
 # Stock shadcn-svelte components, kept as the CLI writes them
 src/lib/registry/ui/alert
