@@ -28,9 +28,10 @@
   const context = useAudioDeviceSelect("AudioDeviceSelectValue");
 </script>
 
+<!-- shadcn/ui's SelectValue adds `flex flex-1 text-left`; shadcn-svelte's adds none. -->
 <Select.Value
   bind:ref
-  class={cn("truncate", className)}
+  class={cn("flex flex-1 truncate text-left", className)}
   data-slot="audio-device-select-value"
   {...restProps}
 >

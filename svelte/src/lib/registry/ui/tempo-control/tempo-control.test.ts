@@ -1,7 +1,9 @@
-// Ported from components/ui/tempo-control.test.tsx. The sound pad case waits
-// for the sound-pad port; user-event's typing is spelled out as input events.
+// Ported from components/ui/tempo-control.test.tsx. user-event's typing is
+// spelled out as input events.
 import { fireEvent, render, screen } from "@testing-library/svelte";
 import { afterEach, describe, expect, it, vi } from "vitest";
+
+import TempoControlPadDemo from "$lib/examples/tempo-control/tempo-control-pad.svelte";
 
 import Composed from "./__tests__/composed.svelte";
 import ConfigHost from "./__tests__/config-host.svelte";
@@ -362,6 +364,24 @@ describe("TempoControl", () => {
         repeat: true,
       })
     ).toBe(false);
+  });
+
+  it("supports a sound pad as the only tap trigger", async () => {
+    render(TempoControlPadDemo);
+    const pad = screen.getByRole("button", { name: "Tap tempo" });
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+    expect(pad).toHaveAttribute("data-sound-pad");
+    vi.spyOn(performance, "now").mockReturnValue(0);
+    await fireEvent.pointerDown(pad, { button: 0 });
+    await fireEvent.pointerUp(pad);
+    await fireEvent.click(pad);
+    vi.spyOn(performance, "now").mockReturnValue(600);
+    await fireEvent.pointerDown(pad, { button: 0 });
+    await fireEvent.pointerUp(pad);
+    await fireEvent.click(pad);
+    expect(screen.getByRole("status", { name: "Tempo" })).toHaveTextContent(
+      "100 BPM"
+    );
   });
 
   it("does not register page-wide tapping shortcuts", async () => {
