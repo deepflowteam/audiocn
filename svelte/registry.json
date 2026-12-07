@@ -2171,6 +2171,43 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "music-player",
+      "type": "registry:block",
+      "title": "Music Player",
+      "description": "A playlist player with a waveform seek bar, shuffle, repeat, volume and optional ducking under the microphone.",
+      "dependencies": [
+        "phosphor-svelte@^3.1.1"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/audio-player.json",
+        "card",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "empty",
+        "label",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/parameter-slider.json",
+        "switch",
+        "toggle",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/track-list.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-analyser.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-player.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-waveform-data.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/volume-control.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/waveform.json"
+      ],
+      "categories": [
+        "music"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/blocks/music-player/music-player.svelte",
+          "target": "music-player/music-player.svelte",
+          "type": "registry:component"
+        }
+      ]
     }
   ],
   "name": "audiocn"
