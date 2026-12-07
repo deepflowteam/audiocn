@@ -1,20 +1,21 @@
-// Ported from the MicSetup cases of components/blocks/blocks.test.tsx. The
-// page-wide id check renders the blocks of this folder only; the other
-// blocks' tests repeat it for theirs.
+// Ported from the "blocks rendered twice on one page" cases of
+// components/blocks/blocks.test.tsx. Each block's own Web Audio cases live in
+// its folder.
 import { fireEvent, render, screen } from "@testing-library/svelte";
 import { describe, expect, it } from "vitest";
 
-import TwoMicSetups from "./__tests__/two-mic-setups.svelte";
+import BlocksTwice from "./__tests__/blocks-twice.svelte";
+import TwoMicSetups from "./mic-setup/__tests__/two-mic-setups.svelte";
 
-describe("mic setup rendered twice on one page", () => {
-  it("keeps every DOM id unique", () => {
-    render(TwoMicSetups);
+describe("blocks rendered twice on one page", () => {
+  it("keep every DOM id unique", () => {
+    render(BlocksTwice);
     const ids = [...document.querySelectorAll("[id]")].map(({ id }) => id);
     expect(ids.length).toBeGreaterThan(0);
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("toggles the switch of the instance whose label was clicked", async () => {
+  it("toggle the switch of the instance whose label was clicked", async () => {
     render(TwoMicSetups);
     const [, secondLabel] = screen.getAllByText("Mute microphone");
     const [first, second] = screen.getAllByRole("switch", {

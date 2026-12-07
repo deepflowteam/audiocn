@@ -1,22 +1,11 @@
 // Ported from the SystemAudioSettings cases of components/blocks/blocks.test.tsx.
-// The page-wide id check renders the blocks of this folder only; the other
-// blocks' tests repeat it for theirs.
+// The page-wide id check is in ../blocks.test.ts.
 import { fireEvent, render, screen, waitFor } from "@testing-library/svelte";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createFakeAudioContext } from "../../../../test/fake-audio.js";
 import SystemAudioSettings from "./system-audio-settings.svelte";
 import TickingParent from "./__tests__/ticking-parent.svelte";
-import TwoSettings from "./__tests__/two-settings.svelte";
-
-describe("system audio settings rendered twice on one page", () => {
-  it("keeps every DOM id unique", () => {
-    render(TwoSettings);
-    const ids = [...document.querySelectorAll("[id]")].map(({ id }) => id);
-    expect(ids.length).toBeGreaterThan(0);
-    expect(new Set(ids).size).toBe(ids.length);
-  });
-});
 
 const setDisplayMedia = (getDisplayMedia: () => Promise<MediaStream>) => {
   Object.defineProperty(navigator, "mediaDevices", {
