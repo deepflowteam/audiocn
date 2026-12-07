@@ -1,0 +1,22 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "use-audio-config",
+	"title": "useAudioConfig",
+	"type": "registry:hook",
+	"description": "The context a mixer or channel strip uses to pass orientation, size, range, zones and ballistics down to the components inside it.",
+	"registryDependencies": [
+		"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json"
+	],
+	"files": [
+		{
+			"content": "import { createContext } from \"svelte\";\n\nimport type { BallisticsInput } from \"$LIB$/audio/ballistics.js\";\nimport type { MeterZone, Orientation } from \"$LIB$/audio/types.js\";\n\nexport type AudioSize = \"sm\" | \"default\" | \"lg\";\n\n/**\n * Settings a container (a mixer or channel strip) passes down to the audiocn\n * components inside it. Explicit props on a component always win.\n */\nexport interface AudioConfig {\n  orientation?: Orientation;\n  size?: AudioSize;\n  disabled?: boolean;\n  /** Muted or silenced by another channel's solo: meters render dimmed. */\n  dimmed?: boolean;\n  minDb?: number;\n  maxDb?: number;\n  zones?: MeterZone[];\n  ballistics?: BallisticsInput;\n}\n\nconst [getConfig, setConfig] = createContext<() => AudioConfig>();\n\nconst EMPTY: AudioConfig = {};\n\nconst readParent = (): (() => AudioConfig) => {\n  try {\n    return getConfig();\n  } catch {\n    return () => EMPTY;\n  }\n};\n\n/** A live view of `read()`: every property reads the latest config. */\nconst view = (read: () => AudioConfig): AudioConfig => ({\n  get ballistics() {\n    return read().ballistics;\n  },\n  get dimmed() {\n    return read().dimmed;\n  },\n  get disabled() {\n    return read().disabled;\n  },\n  get maxDb() {\n    return read().maxDb;\n  },\n  get minDb() {\n    return read().minDb;\n  },\n  get orientation() {\n    return read().orientation;\n  },\n  get size() {\n    return read().size;\n  },\n  get zones() {\n    return read().zones;\n  },\n});\n\n/**\n * Merges `value()` over any config from a parent and hands it to every\n * component below the caller. The counterpart of React's\n * `AudioConfigProvider`; `<AudioConfigProvider>` wraps it as a component.\n */\nexport const setAudioConfig = (value: () => AudioConfig): AudioConfig => {\n  const parent = readParent();\n  const merged = $derived.by((): AudioConfig => {\n    const own = value();\n    const inherited = parent();\n    return {\n      ballistics: own.ballistics ?? inherited.ballistics,\n      dimmed: (own.dimmed ?? false) || (inherited.dimmed ?? false),\n      disabled: (own.disabled ?? false) || (inherited.disabled ?? false),\n      maxDb: own.maxDb ?? inherited.maxDb,\n      minDb: own.minDb ?? inherited.minDb,\n      orientation: own.orientation ?? inherited.orientation,\n      size: own.size ?? inherited.size,\n      zones: own.zones ?? inherited.zones,\n    };\n  });\n  const read = () => merged;\n  setConfig(read);\n  return view(read);\n};\n\n/** The config from the nearest mixer or channel strip, or `{}`. Reactive. */\nexport const useAudioConfig = (): AudioConfig => view(readParent());\n",
+			"type": "registry:hook",
+			"target": "use-audio-config.svelte.ts"
+		},
+		{
+			"content": "<script lang=\"ts\" module>\n  import type { Snippet } from \"svelte\";\n\n  import type { AudioConfig } from \"./use-audio-config.svelte.js\";\n\n  export interface AudioConfigProviderProps {\n    value: AudioConfig;\n    children?: Snippet;\n  }\n</script>\n\n<script lang=\"ts\">\n  import { setAudioConfig } from \"./use-audio-config.svelte.js\";\n\n  let { value, children }: AudioConfigProviderProps = $props();\n\n  /** Merges `value` over any config from a parent provider. */\n  setAudioConfig(() => value);\n</script>\n\n{@render children?.()}\n",
+			"type": "registry:hook",
+			"target": "audio-config-provider.svelte"
+		}
+	]
+}

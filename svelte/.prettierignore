@@ -1,0 +1,27 @@
+# Generated
+.svelte-kit
+build
+static/r
+registry.json
+pnpm-lock.yaml
+
+# Synced byte for byte from upstream by scripts/sync-core.ts
+src/lib/registry/lib
+src/lib/registry/hooks/*.core.ts
+
+# Stock shadcn-svelte components, kept as the CLI writes them
+src/lib/registry/ui/alert
+src/lib/registry/ui/badge
+src/lib/registry/ui/button
+src/lib/registry/ui/card
+src/lib/registry/ui/context-menu
+src/lib/registry/ui/empty
+src/lib/registry/ui/field
+src/lib/registry/ui/kbd
+src/lib/registry/ui/label
+src/lib/registry/ui/popover
+src/lib/registry/ui/select
+src/lib/registry/ui/separator
+src/lib/registry/ui/switch
+src/lib/registry/ui/tabs
+src/lib/registry/ui/toggle

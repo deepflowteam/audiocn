@@ -1,0 +1,12 @@
+# The Svelte port is its own pnpm project so upstream's lockfile stays untouched.
+# Same supply-chain policy as the root project.
+packages: []
+
+allowBuilds:
+  esbuild: true
+
+# Install only releases at least 7 days old.
+minimumReleaseAge: 10080
+
+# Refuse an update whose provenance or signatures are weaker than before.
+trustPolicy: no-downgrade

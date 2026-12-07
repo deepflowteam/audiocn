@@ -10,7 +10,7 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
-    exclude: ["node_modules", ".next", ".source", "e2e", "fixtures"],
+    exclude: ["node_modules", ".next", ".source", "e2e", "fixtures", "svelte"],
     include: ["**/*.test.{ts,tsx}"],
     setupFiles: ["./test/setup.ts"],
   },

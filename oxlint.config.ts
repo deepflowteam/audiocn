@@ -52,6 +52,8 @@ export default defineConfig({
     ".claude/**",
     ".source/**",
     "public/r/**",
+    // The Svelte port (fork only) has its own checks; see SVELTE.md.
+    "svelte/**",
   ],
   jsPlugins: shadcn.jsPlugins,
   overrides: [

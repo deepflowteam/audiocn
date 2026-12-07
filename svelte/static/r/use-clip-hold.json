@@ -1,0 +1,17 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "use-clip-hold",
+	"title": "useClipHold",
+	"type": "registry:hook",
+	"description": "Clip detection with a hold time, a clip count and a reset.",
+	"registryDependencies": [
+		"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json"
+	],
+	"files": [
+		{
+			"content": "import { untrack } from \"svelte\";\n\nimport {\n  CLIP_HOLD_MS,\n  CLIP_THRESHOLD_DB,\n} from \"$LIB$/audio/zones.js\";\n\nexport interface UseClipHoldOptions {\n  /** Levels at or above this count as a clip. Default −1 dBFS. */\n  thresholdDb?: number;\n  /** How long the clip state holds. `Infinity` latches until `reset()`. Default 1500 ms. */\n  holdMs?: number;\n  onClippingChange?: (clipping: boolean) => void;\n}\n\nexport interface ClipHold {\n  readonly clipping: boolean;\n  /** Number of separate clips since mount or the last reset. */\n  readonly count: number;\n  /** Feed every level reading here. */\n  report: (db: number) => void;\n  reset: () => void;\n}\n\n/**\n * Clip detection with a hold time, a clip count and a reset. Pass the options\n * as a getter so they stay live: `useClipHold(() => ({ holdMs }))`.\n */\nexport const useClipHold = (\n  options: () => UseClipHoldOptions = () => ({})\n): ClipHold => {\n  let clipping = $state(false);\n  let count = $state(0);\n  let clippingNow = false;\n  let above = false;\n  let timer: ReturnType<typeof setTimeout> | null = null;\n\n  const thresholdDb = () => options().thresholdDb ?? CLIP_THRESHOLD_DB;\n  const holdMs = () => options().holdMs ?? CLIP_HOLD_MS;\n\n  const update = (next: boolean) => {\n    if (clippingNow === next) {\n      return;\n    }\n    clippingNow = next;\n    clipping = next;\n    options().onClippingChange?.(next);\n  };\n\n  const clearTimer = () => {\n    if (timer !== null) {\n      clearTimeout(timer);\n      timer = null;\n    }\n  };\n\n  const scheduleRelease = (hold: number) => {\n    clearTimer();\n    if (Number.isFinite(hold)) {\n      timer = setTimeout(() => {\n        timer = null;\n        update(false);\n      }, hold);\n    }\n  };\n\n  // A new hold time restarts a pending release with it; unmounting cancels it.\n  $effect(() => {\n    const hold = holdMs();\n    untrack(() => {\n      if (clippingNow && timer === null) {\n        scheduleRelease(hold);\n      }\n    });\n    return clearTimer;\n  });\n\n  return {\n    get clipping() {\n      return clipping;\n    },\n    get count() {\n      return count;\n    },\n    report: (db) => {\n      const isAbove = db >= thresholdDb();\n      const wasAbove = above;\n      above = isAbove;\n      if (!isAbove) {\n        return;\n      }\n      if (!wasAbove) {\n        count += 1;\n      }\n      update(true);\n      scheduleRelease(holdMs());\n    },\n    reset: () => {\n      clearTimer();\n      above = false;\n      count = 0;\n      update(false);\n    },\n  };\n};\n",
+			"type": "registry:hook",
+			"target": "use-clip-hold.svelte.ts"
+		}
+	]
+}

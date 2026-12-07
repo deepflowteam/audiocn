@@ -1,0 +1,152 @@
+[
+	{
+		"name": "core",
+		"title": "Audio core",
+		"type": "registry:lib",
+		"description": "Decibel maths, meter ballistics, zones, fader tapers, band resampling, bar level smoothing, wave line shapes, time formatting, the shared frame loop, frame emitters, synthesised click sounds, shared types and the audio theme tokens. Every audiocn component depends on it.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json"
+		],
+		"relativeUrl": "core.json"
+	},
+	{
+		"name": "use-frame-source",
+		"title": "useFrameSource",
+		"type": "registry:hook",
+		"description": "Subscribe a callback to a frame source, with a stable callback and automatic cleanup.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json"
+		],
+		"relativeUrl": "use-frame-source.json"
+	},
+	{
+		"name": "use-clip-hold",
+		"title": "useClipHold",
+		"type": "registry:hook",
+		"description": "Clip detection with a hold time, a clip count and a reset.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json"
+		],
+		"relativeUrl": "use-clip-hold.json"
+	},
+	{
+		"name": "use-reduced-motion",
+		"title": "useReducedMotion",
+		"type": "registry:hook",
+		"description": "True when the user asked the system to reduce motion.",
+		"dependencies": [],
+		"registryDependencies": [],
+		"relativeUrl": "use-reduced-motion.json"
+	},
+	{
+		"name": "use-visibility",
+		"title": "useVisibility",
+		"type": "registry:hook",
+		"description": "Whether an element is on screen, in a ref, so animation loops can skip frames nobody sees.",
+		"dependencies": [],
+		"registryDependencies": [],
+		"relativeUrl": "use-visibility.json"
+	},
+	{
+		"name": "use-demo-signal",
+		"title": "useDemoSignal",
+		"type": "registry:hook",
+		"description": "A synthetic speech, music, tone or noise signal as frame sources, for previews, prototypes and tests.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json"
+		],
+		"relativeUrl": "use-demo-signal.json"
+	},
+	{
+		"name": "use-audio-context",
+		"title": "useAudioContext",
+		"type": "registry:hook",
+		"description": "One shared AudioContext that resumes on the first user gesture, plus a provider to supply your own.",
+		"dependencies": [],
+		"registryDependencies": [],
+		"relativeUrl": "use-audio-context.json"
+	},
+	{
+		"name": "use-audio-config",
+		"title": "useAudioConfig",
+		"type": "registry:hook",
+		"description": "The context a mixer or channel strip uses to pass orientation, size, range, zones and ballistics down to the components inside it.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json"
+		],
+		"relativeUrl": "use-audio-config.json"
+	},
+	{
+		"name": "db-scale",
+		"title": "dB Scale",
+		"type": "registry:ui",
+		"description": "Tick marks and labels for a decibel range, shared by meters and faders.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json"
+		],
+		"relativeUrl": "db-scale.json"
+	},
+	{
+		"name": "db-readout",
+		"title": "dB Readout",
+		"type": "registry:ui",
+		"description": "A numeric level label that updates at a readable rate, with a reserved width so the layout never shifts.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json"
+		],
+		"relativeUrl": "db-readout.json"
+	},
+	{
+		"name": "clip-indicator",
+		"title": "Clip Indicator",
+		"type": "registry:ui",
+		"description": "A clip light that holds after the signal clips, with an optional count and click to reset.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-clip-hold.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json"
+		],
+		"relativeUrl": "clip-indicator.json"
+	},
+	{
+		"name": "level-meter",
+		"title": "Level Meter",
+		"type": "registry:ui",
+		"description": "A peak and RMS level meter: mono or stereo, horizontal or vertical, solid, segmented or gradient, with zones, peak hold, a scale, a readout and a clip light.",
+		"dependencies": [
+			"tailwind-variants@^3.3.1"
+		],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/clip-indicator.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/db-readout.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/db-scale.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-reduced-motion.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-visibility.json"
+		],
+		"relativeUrl": "level-meter.json"
+	},
+	{
+		"name": "electric",
+		"title": "Electric drawing",
+		"type": "registry:lib",
+		"description": "Shared drawing for the electric visualizers: repeatable crackle, a spark pool, canvas sizing and theme colours read from CSS.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json"
+		],
+		"relativeUrl": "electric.json"
+	}
+]

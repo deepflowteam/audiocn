@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "use-visibility",
+	"title": "useVisibility",
+	"type": "registry:hook",
+	"description": "Whether an element is on screen, in a ref, so animation loops can skip frames nobody sees.",
+	"files": [
+		{
+			"content": "/**\n * Tracks whether the element `target()` returns is on screen, in a plain box,\n * so a painter can skip frames nobody can see. Reading it never triggers an\n * update. `onChange` runs when the element comes into or leaves view, so a\n * painter that slept while hidden can wake up.\n */\nexport const useVisibility = (\n  target: () => Element | null | undefined,\n  onChange?: (visible: boolean) => void\n): { current: boolean } => {\n  const visible = { current: true };\n  $effect(() => {\n    const element = target();\n    if (!element || typeof IntersectionObserver === \"undefined\") {\n      return;\n    }\n    const observer = new IntersectionObserver((entries) => {\n      for (const entry of entries) {\n        if (entry.isIntersecting !== visible.current) {\n          visible.current = entry.isIntersecting;\n          onChange?.(entry.isIntersecting);\n        }\n      }\n    });\n    observer.observe(element);\n    return () => {\n      observer.disconnect();\n    };\n  });\n  return visible;\n};\n",
+			"type": "registry:hook",
+			"target": "use-visibility.svelte.ts"
+		}
+	]
+}

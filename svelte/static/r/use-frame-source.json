@@ -1,0 +1,17 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "use-frame-source",
+	"title": "useFrameSource",
+	"type": "registry:hook",
+	"description": "Subscribe a callback to a frame source, with a stable callback and automatic cleanup.",
+	"registryDependencies": [
+		"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json"
+	],
+	"files": [
+		{
+			"content": "import type { FrameSource } from \"$LIB$/audio/types.js\";\n\nexport interface UseFrameSourceOptions {\n  /** Pause the subscription without unmounting. Default true. */\n  enabled?: () => boolean;\n}\n\n/**\n * Subscribes `onFrame` to the frame source `source()` returns. Resubscribes\n * when the source changes; `onFrame` is read on every frame, so it can close\n * over props without resubscribing.\n */\nexport const useFrameSource = <T>(\n  source: () => FrameSource<T> | null | undefined,\n  onFrame: (frame: T) => void,\n  { enabled = () => true }: UseFrameSourceOptions = {}\n): void => {\n  $effect(() => {\n    const current = source();\n    if (!(current && enabled())) {\n      return;\n    }\n    return current.subscribe((frame) => {\n      onFrame(frame);\n    });\n  });\n};\n",
+			"type": "registry:hook",
+			"target": "use-frame-source.svelte.ts"
+		}
+	]
+}

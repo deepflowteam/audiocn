@@ -1,0 +1,51 @@
+name: Svelte port
+
+# Checks the Svelte 5 port in svelte/: the synced core matches lib/, the code
+# is formatted, typechecks and passes its tests, and the committed registry
+# (svelte/registry.json, svelte/static/r) is what the sources build.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  svelte:
+    if: github.repository == 'deepflowteam/audiocn'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: svelte
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.26.0
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: svelte/pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm build
+
+      - name: Registry is up to date
+        run: |
+          pnpm registry:build
+          if ! git diff --exit-code -- registry.json static/r; then
+            echo "::error::svelte/registry.json or svelte/static/r is stale. Run \`pnpm registry:build\` in svelte/ and commit the result."
+            exit 1
+          fi
+          if [ -n "$(git status --porcelain -- static/r)" ]; then
+            git status --porcelain -- static/r
+            echo "::error::svelte/static/r has uncommitted files. Run \`pnpm registry:build\` in svelte/ and commit the result."
+            exit 1
+          fi

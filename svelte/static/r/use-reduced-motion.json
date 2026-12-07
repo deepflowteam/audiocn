@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "use-reduced-motion",
+	"title": "useReducedMotion",
+	"type": "registry:hook",
+	"description": "True when the user asked the system to reduce motion.",
+	"files": [
+		{
+			"content": "import { prefersReducedMotion } from \"svelte/motion\";\n\n/**\n * Whether the user asked the system to reduce motion, in `.current`. False\n * on the server. Svelte's own `prefersReducedMotion`, under the name the\n * React hooks use.\n */\nexport const useReducedMotion = (): { readonly current: boolean } =>\n  prefersReducedMotion;\n",
+			"type": "registry:hook",
+			"target": "use-reduced-motion.svelte.ts"
+		}
+	]
+}

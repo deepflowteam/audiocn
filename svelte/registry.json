@@ -1,0 +1,439 @@
+{
+  "$schema": "https://shadcn-svelte.com/schema/registry.json",
+  "homepage": "https://github.com/deepflowteam/audiocn/blob/main/SVELTE.md",
+  "items": [
+    {
+      "name": "core",
+      "type": "registry:lib",
+      "title": "Audio core",
+      "description": "Decibel maths, meter ballistics, zones, fader tapers, band resampling, bar level smoothing, wave line shapes, time formatting, the shared frame loop, frame emitters, synthesised click sounds, shared types and the audio theme tokens. Every audiocn component depends on it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-meter-ok": "var(--meter-ok)",
+          "color-meter-warn": "var(--meter-warn)",
+          "color-meter-clip": "var(--meter-clip)",
+          "color-channel-mute": "var(--channel-mute)",
+          "color-channel-solo": "var(--channel-solo)",
+          "color-channel-monitor": "var(--channel-monitor)",
+          "color-meter-ok-foreground": "var(--meter-ok-foreground)",
+          "color-meter-warn-foreground": "var(--meter-warn-foreground)",
+          "color-meter-clip-foreground": "var(--meter-clip-foreground)",
+          "color-channel-mute-foreground": "var(--channel-mute-foreground)",
+          "color-channel-solo-foreground": "var(--channel-solo-foreground)",
+          "color-channel-monitor-foreground": "var(--channel-monitor-foreground)"
+        },
+        "light": {
+          "meter-ok": "oklch(0.696 0.17 162.48)",
+          "meter-warn": "oklch(0.795 0.184 86.047)",
+          "meter-clip": "var(--destructive)",
+          "channel-mute": "var(--destructive)",
+          "channel-solo": "oklch(0.795 0.184 86.047)",
+          "channel-monitor": "oklch(0.623 0.214 259.815)",
+          "meter-ok-foreground": "color-mix(in oklch, var(--meter-ok), black 40%)",
+          "meter-warn-foreground": "color-mix(in oklch, var(--meter-warn), black 40%)",
+          "meter-clip-foreground": "color-mix(in oklch, var(--meter-clip), black 40%)",
+          "channel-mute-foreground": "color-mix(in oklch, var(--channel-mute), black 40%)",
+          "channel-solo-foreground": "color-mix(in oklch, var(--channel-solo), black 40%)",
+          "channel-monitor-foreground": "color-mix(in oklch, var(--channel-monitor), black 40%)"
+        },
+        "dark": {
+          "meter-ok": "oklch(0.765 0.177 163.223)",
+          "meter-warn": "oklch(0.852 0.199 91.936)",
+          "meter-clip": "var(--destructive)",
+          "channel-mute": "var(--destructive)",
+          "channel-solo": "oklch(0.852 0.199 91.936)",
+          "channel-monitor": "oklch(0.707 0.165 254.624)",
+          "meter-ok-foreground": "var(--meter-ok)",
+          "meter-warn-foreground": "var(--meter-warn)",
+          "meter-clip-foreground": "var(--meter-clip)",
+          "channel-mute-foreground": "var(--channel-mute)",
+          "channel-solo-foreground": "var(--channel-solo)",
+          "channel-monitor-foreground": "var(--channel-monitor)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/lib/registry/lib/audio/types.ts",
+          "target": "audio/types.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/registry/lib/audio/decibels.ts",
+          "target": "audio/decibels.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/registry/lib/audio/ballistics.ts",
+          "target": "audio/ballistics.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/registry/lib/audio/zones.ts",
+          "target": "audio/zones.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/registry/lib/audio/taper.ts",
+          "target": "audio/taper.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/registry/lib/audio/bands.ts",
+          "target": "audio/bands.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/registry/lib/audio/bar-levels.ts",
+          "target": "audio/bar-levels.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/registry/lib/audio/wave-line.ts",
+          "target": "audio/wave-line.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/registry/lib/audio/time.ts",
+          "target": "audio/time.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/registry/lib/audio/frame-loop.ts",
+          "target": "audio/frame-loop.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/registry/lib/audio/frame-source.ts",
+          "target": "audio/frame-source.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/registry/lib/audio/history.ts",
+          "target": "audio/history.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/registry/lib/audio/history-playback.ts",
+          "target": "audio/history-playback.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/registry/lib/audio/click.ts",
+          "target": "audio/click.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-frame-source",
+      "type": "registry:hook",
+      "title": "useFrameSource",
+      "description": "Subscribe a callback to a frame source, with a stable callback and automatic cleanup.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-frame-source.svelte.ts",
+          "target": "use-frame-source.svelte.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-clip-hold",
+      "type": "registry:hook",
+      "title": "useClipHold",
+      "description": "Clip detection with a hold time, a clip count and a reset.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-clip-hold.svelte.ts",
+          "target": "use-clip-hold.svelte.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-reduced-motion",
+      "type": "registry:hook",
+      "title": "useReducedMotion",
+      "description": "True when the user asked the system to reduce motion.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-reduced-motion.svelte.ts",
+          "target": "use-reduced-motion.svelte.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-visibility",
+      "type": "registry:hook",
+      "title": "useVisibility",
+      "description": "Whether an element is on screen, in a ref, so animation loops can skip frames nobody sees.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-visibility.svelte.ts",
+          "target": "use-visibility.svelte.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-demo-signal",
+      "type": "registry:hook",
+      "title": "useDemoSignal",
+      "description": "A synthetic speech, music, tone or noise signal as frame sources, for previews, prototypes and tests.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-demo-signal.svelte.ts",
+          "target": "use-demo-signal.svelte.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/lib/registry/hooks/use-demo-signal.core.ts",
+          "target": "use-demo-signal.core.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-audio-context",
+      "type": "registry:hook",
+      "title": "useAudioContext",
+      "description": "One shared AudioContext that resumes on the first user gesture, plus a provider to supply your own.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-audio-context.svelte.ts",
+          "target": "use-audio-context.svelte.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-audio-config",
+      "type": "registry:hook",
+      "title": "useAudioConfig",
+      "description": "The context a mixer or channel strip uses to pass orientation, size, range, zones and ballistics down to the components inside it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-audio-config.svelte.ts",
+          "target": "use-audio-config.svelte.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/lib/registry/hooks/audio-config-provider.svelte",
+          "target": "audio-config-provider.svelte",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "db-scale",
+      "type": "registry:ui",
+      "title": "dB Scale",
+      "description": "Tick marks and labels for a decibel range, shared by meters and faders.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/db-scale/context.ts",
+          "target": "db-scale/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/db-scale/db-scale-tick.svelte",
+          "target": "db-scale/db-scale-tick.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/db-scale/db-scale.svelte",
+          "target": "db-scale/db-scale.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/db-scale/index.ts",
+          "target": "db-scale/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "db-readout",
+      "type": "registry:ui",
+      "title": "dB Readout",
+      "description": "A numeric level label that updates at a readable rate, with a reserved width so the layout never shifts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/db-readout/db-readout.svelte",
+          "target": "db-readout/db-readout.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/db-readout/index.ts",
+          "target": "db-readout/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/db-readout/read-channel.ts",
+          "target": "db-readout/read-channel.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "clip-indicator",
+      "type": "registry:ui",
+      "title": "Clip Indicator",
+      "description": "A clip light that holds after the signal clips, with an optional count and click to reset.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-clip-hold.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/clip-indicator/clip-indicator.svelte",
+          "target": "clip-indicator/clip-indicator.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/clip-indicator/index.ts",
+          "target": "clip-indicator/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "level-meter",
+      "type": "registry:ui",
+      "title": "Level Meter",
+      "description": "A peak and RMS level meter: mono or stereo, horizontal or vertical, solid, segmented or gradient, with zones, peak hold, a scale, a readout and a clip light.",
+      "dependencies": [
+        "tailwind-variants@^3.3.1"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/clip-indicator.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/db-readout.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/db-scale.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-reduced-motion.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-visibility.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/level-meter/context.ts",
+          "target": "level-meter/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/level-meter/index.ts",
+          "target": "level-meter/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/level-meter/level-meter-bar.svelte",
+          "target": "level-meter/level-meter-bar.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/level-meter/level-meter-channel.svelte",
+          "target": "level-meter/level-meter-channel.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/level-meter/level-meter-channels.svelte",
+          "target": "level-meter/level-meter-channels.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/level-meter/level-meter-clip.svelte",
+          "target": "level-meter/level-meter-clip.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/level-meter/level-meter-hold.svelte",
+          "target": "level-meter/level-meter-hold.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/level-meter/level-meter-scale.svelte",
+          "target": "level-meter/level-meter-scale.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/level-meter/level-meter-track.svelte",
+          "target": "level-meter/level-meter-track.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/level-meter/level-meter-value.svelte",
+          "target": "level-meter/level-meter-value.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/level-meter/level-meter.svelte",
+          "target": "level-meter/level-meter.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/level-meter/painter.ts",
+          "target": "level-meter/painter.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "electric",
+      "type": "registry:lib",
+      "title": "Electric drawing",
+      "description": "Shared drawing for the electric visualizers: repeatable crackle, a spark pool, canvas sizing and theme colours read from CSS.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/lib/electric.ts",
+          "target": "electric.ts",
+          "type": "registry:lib"
+        }
+      ]
+    }
+  ],
+  "name": "audiocn"
+}
