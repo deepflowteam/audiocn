@@ -38,15 +38,72 @@ interface CopyJob {
   target: string;
   /**
    * For a React hook file that is mostly framework-free: copy only what comes
-   * before this declaration (and its doc comment), without the React import.
-   * The Svelte hook that wraps it is written by hand next to the copy.
+   * before this declaration (and its doc comment), without the React import
+   * and without imports only the hook used. The Svelte hook that wraps it is
+   * written by hand next to the copy.
    */
   cutBefore?: string;
+  /** Module-private values of the head that the Svelte hook needs, exported. */
+  expose?: string[];
 }
 
-/** React hook files whose framework-free head is synced into `<name>.core.ts`. */
-const HOOK_HEADS: Record<string, string> = {
+interface HookHead {
+  /** The declaration the head stops before. */
+  cutBefore: string;
+  /** Module-private values the Svelte hook needs, exported at the end. */
+  expose?: string[];
+}
+
+/**
+ * React hook files whose framework-free head is synced into `<name>.core.ts`.
+ * Upstream imports of these hooks (`@/hooks/<name>`) resolve to the copies.
+ */
+const HOOK_HEADS: Record<string, string | HookHead> = {
+  "use-audio-analyser": "export const useAudioAnalyser",
+  "use-audio-devices": {
+    cutBefore: "export const useAudioDevices",
+    expose: [
+      "hasMediaDevices",
+      "listDevices",
+      "queryMicrophonePermission",
+      "toError",
+    ],
+  },
+  "use-audio-player": {
+    cutBefore: "const usePlaybackState",
+    expose: ["bufferedEnd", "createElementStore", "safeDuration"],
+  },
   "use-demo-signal": "export const useDemoSignal",
+  "use-gain-node": {
+    cutBefore: "export const useGainNode",
+    expose: ["DEFAULT_TIME_CONSTANT", "disconnectFrom"],
+  },
+  "use-microphone": {
+    cutBefore: "export const useMicrophone",
+    expose: [
+      "buildConstraints",
+      "canOpenMicrophone",
+      "statusForError",
+      "stopStream",
+    ],
+  },
+  "use-mixer": {
+    cutBefore: "const initStore",
+    expose: ["createState", "readPersisted", "writePersisted"],
+  },
+  "use-sound": { cutBefore: "const useSoundBuffer", expose: ["RAMP_SECONDS"] },
+  "use-system-audio": {
+    cutBefore: "export const useSystemAudio",
+    expose: ["isDisplayMediaSupported", "stopStream"],
+  },
+  "use-waveform-data": {
+    cutBefore: "export const useWaveformData",
+    expose: ["IDLE", "LOADING", "UNSUPPORTED"],
+  },
+  "use-web-audio-mixer": {
+    cutBefore: "const getServerSnapshot",
+    expose: ["createMixerGraph", "idOf"],
+  },
 };
 
 const listJobs = (): CopyJob[] => {
@@ -62,9 +119,12 @@ const listJobs = (): CopyJob[] => {
     source: join(REPO_ROOT, "lib/electric.ts"),
     target: join(TARGET_ROOT, "electric.ts"),
   });
-  for (const [name, cutBefore] of Object.entries(HOOK_HEADS)) {
+  for (const [name, head] of Object.entries(HOOK_HEADS)) {
+    const { cutBefore, expose } =
+      typeof head === "string" ? { cutBefore: head, expose: undefined } : head;
     jobs.push({
       cutBefore,
+      expose,
       source: join(REPO_ROOT, `hooks/${name}.ts`),
       target: join(HOOKS_ROOT, `${name}.core.ts`),
     });
@@ -76,6 +136,12 @@ const rewriteSpecifier = (specifier: string, job: CopyJob): string => {
   const mapped = IMPORT_REWRITES[specifier];
   if (mapped) {
     return mapped;
+  }
+  if (specifier.startsWith("@/hooks/")) {
+    const hook = specifier.slice("@/hooks/".length);
+    if (hook in HOOK_HEADS) {
+      return `$lib/registry/hooks/${hook}.core.js`;
+    }
   }
   if (specifier.startsWith("@/lib/audio/")) {
     const module = specifier.slice("@/lib/audio/".length);
@@ -96,6 +162,46 @@ const rewriteSpecifier = (specifier: string, job: CopyJob): string => {
 const REACT_IMPORT = /^import[^;]*from "react";\n/gm;
 const USE_CLIENT = /^"use client";\n\n?/;
 const TRAILING_DOC = /\/\*\*(?:(?!\*\/)[\s\S])*\*\/\s*$/;
+const NAMED_IMPORT = /^import\s+(type\s+)?\{([^}]*)\}\s*from\s*"([^"]+)";\n/gm;
+
+/** The local name an import specifier (`a`, `type a`, `a as b`) binds. */
+const localName = (specifier: string): string =>
+  specifier
+    .replace(/^type\s+/, "")
+    .split(/\s+as\s+/)
+    .at(-1) ?? "";
+
+/**
+ * Drops the named imports the head no longer uses, which only the cut-off
+ * hook needed (other hooks, frame helpers). Untouched imports stay byte for
+ * byte.
+ */
+const pruneImports = (head: string): string => {
+  const code = head.replaceAll(NAMED_IMPORT, "");
+  const isUsed = (name: string) =>
+    new RegExp(`(?<![\\w$.])${name.replaceAll("$", "\\$")}(?![\\w$])`).test(
+      code
+    );
+  return head.replaceAll(
+    NAMED_IMPORT,
+    (match, typeOnly: string | undefined, list: string, from: string) => {
+      const specifiers = list
+        .split(",")
+        .map((specifier) => specifier.trim())
+        .filter(Boolean);
+      const kept = specifiers.filter((specifier) =>
+        isUsed(localName(specifier))
+      );
+      if (kept.length === specifiers.length) {
+        return match;
+      }
+      if (kept.length === 0) {
+        return "";
+      }
+      return `import ${typeOnly ?? ""}{ ${kept.join(", ")} } from "${from}";\n`;
+    }
+  );
+};
 
 /** The part of a hook file before `marker`, without React or its doc comment. */
 const headOf = (source: string, marker: string, origin: string): string => {
@@ -115,13 +221,25 @@ const headOf = (source: string, marker: string, origin: string): string => {
   if (/from "react"/.test(head)) {
     throw new Error(`${origin} still uses React before \`${marker}\`.`);
   }
-  return `${head}\n`;
+  // Dropped imports can leave an empty import group behind.
+  const pruned = pruneImports(head)
+    .replaceAll(/\n{3,}/g, "\n\n")
+    .replace(/^\n+/, "");
+  return `${pruned}\n`;
 };
+
+/** Exports the head's module-private values the Svelte hook needs. */
+const exposeOf = (names: string[] | undefined): string =>
+  names && names.length > 0
+    ? `\n// Exposed to the Svelte hook by svelte/scripts/sync-core.ts.\nexport { ${names.join(", ")} };\n`
+    : "";
 
 const transform = (job: CopyJob): string => {
   const origin = relative(REPO_ROOT, job.source);
   const raw = readFileSync(job.source, "utf-8");
-  const source = job.cutBefore ? headOf(raw, job.cutBefore, origin) : raw;
+  const source = job.cutBefore
+    ? `${headOf(raw, job.cutBefore, origin)}${exposeOf(job.expose)}`
+    : raw;
   const body = source.replaceAll(
     IMPORT_PATTERN,
     (_match, prefix: string, specifier: string) =>
