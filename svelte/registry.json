@@ -181,6 +181,23 @@
       ]
     },
     {
+      "name": "use-tap-tempo",
+      "type": "registry:hook",
+      "title": "useTapTempo",
+      "description": "Tap tempo with a rolling average and idle reset.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/hooks/use-tap-tempo.svelte.ts",
+          "target": "use-tap-tempo.svelte.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-reduced-motion",
       "type": "registry:hook",
       "title": "useReducedMotion",
@@ -541,6 +558,83 @@
       ]
     },
     {
+      "name": "lcd-meter",
+      "type": "registry:ui",
+      "title": "LCD Meter",
+      "description": "A recorder-style level meter on an LCD Display's screen: block segments in the display's ink that light whole, a held peak segment, per-channel dB readouts, a printed scale with a bracket over the clip zone and a CLIP flag, in light and dark.",
+      "dependencies": [
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/db-scale.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/lcd-display.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/level-meter.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/lcd-meter/context.ts",
+          "target": "lcd-meter/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-meter/index.ts",
+          "target": "lcd-meter/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-meter/lcd-meter-bar.svelte",
+          "target": "lcd-meter/lcd-meter-bar.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-meter/lcd-meter-channel.svelte",
+          "target": "lcd-meter/lcd-meter-channel.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-meter/lcd-meter-clip.svelte",
+          "target": "lcd-meter/lcd-meter-clip.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-meter/lcd-meter-hold.svelte",
+          "target": "lcd-meter/lcd-meter-hold.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-meter/lcd-meter-label.svelte",
+          "target": "lcd-meter/lcd-meter-label.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-meter/lcd-meter-rows.svelte",
+          "target": "lcd-meter/lcd-meter-rows.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-meter/lcd-meter-scale.svelte",
+          "target": "lcd-meter/lcd-meter-scale.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-meter/lcd-meter-track.svelte",
+          "target": "lcd-meter/lcd-meter-track.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-meter/lcd-meter-value.svelte",
+          "target": "lcd-meter/lcd-meter-value.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-meter/lcd-meter.svelte",
+          "target": "lcd-meter/lcd-meter.svelte",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "bar-visualizer",
       "type": "registry:ui",
       "title": "Bar Visualizer",
@@ -784,6 +878,127 @@
       ]
     },
     {
+      "name": "parameter-slider",
+      "type": "registry:ui",
+      "title": "Parameter Slider",
+      "description": "A labelled slider with a numeric input, unit, marks, reset and a linear or log scale, for gain trims, delays, thresholds and frequencies.",
+      "dependencies": [
+        "bits-ui"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/parameter-slider/context.ts",
+          "target": "parameter-slider/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/parameter-slider/index.ts",
+          "target": "parameter-slider/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/parameter-slider/number-field.svelte.ts",
+          "target": "parameter-slider/number-field.svelte.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/parameter-slider/parameter-slider-control.svelte",
+          "target": "parameter-slider/parameter-slider-control.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/parameter-slider/parameter-slider-description.svelte",
+          "target": "parameter-slider/parameter-slider-description.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/parameter-slider/parameter-slider-header.svelte",
+          "target": "parameter-slider/parameter-slider-header.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/parameter-slider/parameter-slider-input.svelte",
+          "target": "parameter-slider/parameter-slider-input.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/parameter-slider/parameter-slider-label.svelte",
+          "target": "parameter-slider/parameter-slider-label.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/parameter-slider/parameter-slider-marks.svelte",
+          "target": "parameter-slider/parameter-slider-marks.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/parameter-slider/parameter-slider-reset.svelte",
+          "target": "parameter-slider/parameter-slider-reset.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/parameter-slider/parameter-slider-value.svelte",
+          "target": "parameter-slider/parameter-slider-value.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/parameter-slider/parameter-slider.svelte",
+          "target": "parameter-slider/parameter-slider.svelte",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tempo-control",
+      "type": "registry:ui",
+      "title": "Tempo Control",
+      "description": "An editable BPM input with tap tempo, keyboard stepping and a rolling average.",
+      "dependencies": [
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-tap-tempo.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/tempo-control/context.ts",
+          "target": "tempo-control/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/tempo-control/index.ts",
+          "target": "tempo-control/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/tempo-control/number-field.svelte.ts",
+          "target": "tempo-control/number-field.svelte.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/tempo-control/tempo-control-input.svelte",
+          "target": "tempo-control/tempo-control-input.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/tempo-control/tempo-control-tap.svelte",
+          "target": "tempo-control/tempo-control-tap.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/tempo-control/tempo-control.svelte",
+          "target": "tempo-control/tempo-control.svelte",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "knob",
       "type": "registry:ui",
       "title": "Knob",
@@ -860,6 +1075,84 @@
         {
           "path": "src/lib/registry/ui/knob/knob.svelte",
           "target": "knob/knob.svelte",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "lcd-display",
+      "type": "registry:ui",
+      "title": "LCD Display",
+      "description": "A dot-matrix screen in a bezel, backlit in the light theme and glowing in the dark one: rows of dim labels and bright values in the theme colour or amber, green, cyan or red, dotted separators, a blinking status pixel and dropdown values built on Base UI's Select.",
+      "dependencies": [
+        "bits-ui",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/lcd-display/context.ts",
+          "target": "lcd-display/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-display/index.ts",
+          "target": "lcd-display/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-display/lcd-display-label.svelte",
+          "target": "lcd-display/lcd-display-label.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-display/lcd-display-row.svelte",
+          "target": "lcd-display/lcd-display-row.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-display/lcd-display-select-content.svelte",
+          "target": "lcd-display/lcd-display-select-content.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-display/lcd-display-select-item.svelte",
+          "target": "lcd-display/lcd-display-select-item.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-display/lcd-display-select-trigger.svelte",
+          "target": "lcd-display/lcd-display-select-trigger.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-display/lcd-display-select.svelte",
+          "target": "lcd-display/lcd-display-select.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-display/lcd-display-separator.svelte",
+          "target": "lcd-display/lcd-display-separator.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-display/lcd-display-status.svelte",
+          "target": "lcd-display/lcd-display-status.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-display/lcd-display-value.svelte",
+          "target": "lcd-display/lcd-display-value.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-display/lcd-display.svelte",
+          "target": "lcd-display/lcd-display.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/lcd-display/lcd-screen.svelte",
+          "target": "lcd-display/lcd-screen.svelte",
           "type": "registry:ui"
         }
       ]
@@ -1553,6 +1846,137 @@
           "path": "src/lib/registry/ui/spectrum/spectrum.svelte",
           "target": "spectrum/spectrum.svelte",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "system-audio-mixer",
+      "type": "registry:block",
+      "title": "System Audio Mixer",
+      "description": "The complete mixer: microphone, system audio, music and sound pads with meters, faders, mute, solo, monitor and ducking, a limited master and a mixed output stream, all running on Web Audio.",
+      "dependencies": [
+        "phosphor-svelte@^3.1.1"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/audio-device-select.json",
+        "button",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/channel-strip.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/channel-toggle.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/fader.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/level-meter.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/mixer.json",
+        "popover",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/sound-pad.json",
+        "switch",
+        "tabs",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-devices.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-player.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-gain-node.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-microphone.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-mixer.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-sound.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-system-audio.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-web-audio-mixer.json"
+      ],
+      "categories": [
+        "mixer"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/blocks/system-audio-mixer/microphone-channel.svelte",
+          "target": "system-audio-mixer/microphone-channel.svelte",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/registry/blocks/system-audio-mixer/mixer-master-strip.svelte",
+          "target": "system-audio-mixer/mixer-master-strip.svelte",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/registry/blocks/system-audio-mixer/mixer-pad.svelte",
+          "target": "system-audio-mixer/mixer-pad.svelte",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/registry/blocks/system-audio-mixer/mixer-source-strip.svelte",
+          "target": "system-audio-mixer/mixer-source-strip.svelte",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/registry/blocks/system-audio-mixer/system-audio-mixer.svelte",
+          "target": "system-audio-mixer/system-audio-mixer.svelte",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "quick-audio-popover",
+      "type": "registry:block",
+      "title": "Quick Audio Popover",
+      "description": "Compact microphone and system audio controls behind one toolbar button that shows a live level.",
+      "dependencies": [
+        "phosphor-svelte@^3.1.1"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/audio-device-select.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/bar-visualizer.json",
+        "button",
+        "field",
+        "popover",
+        "separator",
+        "switch",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-analyser.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-devices.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-microphone.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-system-audio.json"
+      ],
+      "categories": [
+        "microphone"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/blocks/quick-audio-popover/quick-audio-popover.svelte",
+          "target": "quick-audio-popover/quick-audio-popover.svelte",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "soundboard",
+      "type": "registry:block",
+      "title": "Soundboard",
+      "description": "A grid of sound pads with global hotkeys, per-pad mode and volume in a context menu, master volume, stop all, and drag-and-drop to add sounds.",
+      "dependencies": [
+        "phosphor-svelte@^3.1.1"
+      ],
+      "registryDependencies": [
+        "alert",
+        "button",
+        "context-menu",
+        "empty",
+        "label",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/sound-pad.json",
+        "switch",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-gain-node.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-sound.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/volume-control.json"
+      ],
+      "categories": [
+        "sounds"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/blocks/soundboard/soundboard-pad.svelte",
+          "target": "soundboard/soundboard-pad.svelte",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/lib/registry/blocks/soundboard/soundboard.svelte",
+          "target": "soundboard/soundboard.svelte",
+          "type": "registry:component"
         }
       ]
     }

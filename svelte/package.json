@@ -16,7 +16,7 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm sync:core:check && pnpm format:check && pnpm typecheck && pnpm test",
+    "check": "pnpm sync:core:check && node scripts/check-copies.ts && pnpm format:check && pnpm typecheck && pnpm test",
     "upstream:report": "node scripts/upstream-report.ts"
   },
   "devDependencies": {

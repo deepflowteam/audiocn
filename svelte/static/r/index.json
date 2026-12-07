@@ -45,6 +45,17 @@
 		"relativeUrl": "use-clip-hold.json"
 	},
 	{
+		"name": "use-tap-tempo",
+		"title": "useTapTempo",
+		"type": "registry:hook",
+		"description": "Tap tempo with a rolling average and idle reset.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json"
+		],
+		"relativeUrl": "use-tap-tempo.json"
+	},
+	{
 		"name": "use-reduced-motion",
 		"title": "useReducedMotion",
 		"type": "registry:hook",
@@ -201,6 +212,22 @@
 		"relativeUrl": "level-meter.json"
 	},
 	{
+		"name": "lcd-meter",
+		"title": "LCD Meter",
+		"type": "registry:ui",
+		"description": "A recorder-style level meter on an LCD Display's screen: block segments in the display's ink that light whole, a held peak segment, per-channel dB readouts, a printed scale with a bracket over the clip zone and a CLIP flag, in light and dark.",
+		"dependencies": [
+			"tailwind-variants"
+		],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/db-scale.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/lcd-display.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/level-meter.json"
+		],
+		"relativeUrl": "lcd-meter.json"
+	},
+	{
 		"name": "bar-visualizer",
 		"title": "Bar Visualizer",
 		"type": "registry:ui",
@@ -302,6 +329,35 @@
 		"relativeUrl": "fader.json"
 	},
 	{
+		"name": "parameter-slider",
+		"title": "Parameter Slider",
+		"type": "registry:ui",
+		"description": "A labelled slider with a numeric input, unit, marks, reset and a linear or log scale, for gain trims, delays, thresholds and frequencies.",
+		"dependencies": [
+			"bits-ui"
+		],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json"
+		],
+		"relativeUrl": "parameter-slider.json"
+	},
+	{
+		"name": "tempo-control",
+		"title": "Tempo Control",
+		"type": "registry:ui",
+		"description": "An editable BPM input with tap tempo, keyboard stepping and a rolling average.",
+		"dependencies": [
+			"tailwind-variants"
+		],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-tap-tempo.json"
+		],
+		"relativeUrl": "tempo-control.json"
+	},
+	{
 		"name": "knob",
 		"title": "Knob",
 		"type": "registry:ui",
@@ -315,6 +371,18 @@
 			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json"
 		],
 		"relativeUrl": "knob.json"
+	},
+	{
+		"name": "lcd-display",
+		"title": "LCD Display",
+		"type": "registry:ui",
+		"description": "A dot-matrix screen in a bezel, backlit in the light theme and glowing in the dark one: rows of dim labels and bright values in the theme colour or amber, green, cyan or red, dotted separators, a blinking status pixel and dropdown values built on Base UI's Select.",
+		"dependencies": [
+			"bits-ui",
+			"tailwind-variants"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "lcd-display.json"
 	},
 	{
 		"name": "pan-control",
@@ -512,5 +580,84 @@
 			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-visibility.json"
 		],
 		"relativeUrl": "spectrum.json"
+	},
+	{
+		"name": "system-audio-mixer",
+		"title": "System Audio Mixer",
+		"type": "registry:block",
+		"description": "The complete mixer: microphone, system audio, music and sound pads with meters, faders, mute, solo, monitor and ducking, a limited master and a mixed output stream, all running on Web Audio.",
+		"dependencies": [
+			"phosphor-svelte@^3.1.1"
+		],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/audio-device-select.json",
+			"button",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/channel-strip.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/channel-toggle.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/fader.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/level-meter.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/mixer.json",
+			"popover",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/sound-pad.json",
+			"switch",
+			"tabs",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-devices.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-player.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-gain-node.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-microphone.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-mixer.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-sound.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-system-audio.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-web-audio-mixer.json"
+		],
+		"relativeUrl": "system-audio-mixer.json"
+	},
+	{
+		"name": "quick-audio-popover",
+		"title": "Quick Audio Popover",
+		"type": "registry:block",
+		"description": "Compact microphone and system audio controls behind one toolbar button that shows a live level.",
+		"dependencies": [
+			"phosphor-svelte@^3.1.1"
+		],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/audio-device-select.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/bar-visualizer.json",
+			"button",
+			"field",
+			"popover",
+			"separator",
+			"switch",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-analyser.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-devices.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-microphone.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-system-audio.json"
+		],
+		"relativeUrl": "quick-audio-popover.json"
+	},
+	{
+		"name": "soundboard",
+		"title": "Soundboard",
+		"type": "registry:block",
+		"description": "A grid of sound pads with global hotkeys, per-pad mode and volume in a context menu, master volume, stop all, and drag-and-drop to add sounds.",
+		"dependencies": [
+			"phosphor-svelte@^3.1.1"
+		],
+		"registryDependencies": [
+			"alert",
+			"button",
+			"context-menu",
+			"empty",
+			"label",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/sound-pad.json",
+			"switch",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-gain-node.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-sound.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/volume-control.json"
+		],
+		"relativeUrl": "soundboard.json"
 	}
 ]

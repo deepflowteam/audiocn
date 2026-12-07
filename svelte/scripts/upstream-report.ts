@@ -132,6 +132,13 @@ const classify = (change: Change, items: Set<string>): [Section, Entry] => {
     return ["port", { change, counterpart, note: "example" }];
   }
 
+  if (path.startsWith("lib/docs/use-demo-")) {
+    const counterpart = `svelte/src/lib/examples/_shared/${name.replace(/\.test$/, "")}.svelte.ts`;
+    return exists(counterpart)
+      ? ["mirror", { change, counterpart, note: "playground helper" }]
+      : ["port", { change, counterpart, note: "playground helper" }];
+  }
+
   if (path === "registry.json") {
     return [
       "registry",
