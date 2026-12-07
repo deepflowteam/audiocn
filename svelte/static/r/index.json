@@ -615,6 +615,58 @@
 		"relativeUrl": "system-audio-mixer.json"
 	},
 	{
+		"name": "mic-setup",
+		"title": "Microphone Setup",
+		"type": "registry:block",
+		"description": "Choose and check a microphone: device select with a live preview, a level meter, gain, mute and a level check that says whether you sound right.",
+		"dependencies": [
+			"phosphor-svelte@^3.1.1"
+		],
+		"registryDependencies": [
+			"alert",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/audio-device-select.json",
+			"button",
+			"card",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/db-readout.json",
+			"field",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/level-meter.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/live-waveform.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/parameter-slider.json",
+			"switch",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-analyser.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-devices.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-gain-node.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-microphone.json"
+		],
+		"relativeUrl": "mic-setup.json"
+	},
+	{
+		"name": "system-audio-settings",
+		"title": "System Audio Settings",
+		"type": "registry:block",
+		"description": "Turn system audio capture on, set its level, watch its meter and explain what the browser will capture.",
+		"dependencies": [
+			"phosphor-svelte@^3.1.1"
+		],
+		"registryDependencies": [
+			"alert",
+			"badge",
+			"card",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"field",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/level-meter.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/parameter-slider.json",
+			"switch",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-analyser.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-context.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-gain-node.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-system-audio.json"
+		],
+		"relativeUrl": "system-audio-settings.json"
+	},
+	{
 		"name": "quick-audio-popover",
 		"title": "Quick Audio Popover",
 		"type": "registry:block",
