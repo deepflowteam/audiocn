@@ -14,6 +14,7 @@ This fork of [audiocn/ui](https://github.com/audiocn/ui) (MIT) adds a Svelte 5 p
 | `svelte/src/lib/examples/<item>/` | Port of `components/examples/<item>-*.tsx`. Every file shows up in the playground at `/<item>` |
 | `svelte/scripts/sync-core.ts` | Copies the framework-free modules from upstream (`pnpm sync:core`, `pnpm sync:core:check`) |
 | `svelte/scripts/build-registry.ts` | Writes `svelte/registry.json` from upstream's `registry.json`; `pnpm registry:build` then writes `svelte/static/r/` |
+| `svelte/scripts/check-copies.ts` | Fails when copies of a helper an item carries in its own folder (e.g. `slider-press.ts`) drift apart |
 | `svelte/scripts/upstream-report.ts` | Lists upstream changes and the Svelte files that mirror them |
 | `.github/workflows/svelte-ci.yml` | Checks the port and that the committed registry is current |
 | `.github/workflows/upstream-sync.yml` | Daily upstream sync pull request |
