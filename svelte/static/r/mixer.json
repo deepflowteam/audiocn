@@ -1,0 +1,64 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "mixer",
+	"title": "Mixer",
+	"type": "registry:ui",
+	"description": "The container for channel strips: shared meter settings, keyboard navigation between strips, a master area and an empty state.",
+	"registryDependencies": [
+		"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/channel-strip.json",
+		"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+		"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json"
+	],
+	"files": [
+		{
+			"content": "import { createContext } from \"svelte\";\n\nimport type { Orientation } from \"$LIB$/audio/types.js\";\n\nexport const FOCUSABLE = \"input, button, [tabindex]:not([tabindex='-1'])\";\nexport const STRIP_SELECTOR = \"[data-slot='channel-strip']\";\n\nexport interface MixerContextValue {\n  readonly orientation: Orientation;\n  readonly titleId: string;\n}\n\nconst [getMixer, setMixer] = createContext<MixerContextValue>();\n\nexport { setMixer };\n\nexport const useMixerPart = (part: string): MixerContextValue => {\n  try {\n    return getMixer();\n  } catch {\n    throw new Error(`${part} must be used inside Mixer.`);\n  }\n};\n\n/** The surrounding mixer's layout, for custom parts. */\nexport const useMixerContext = (): MixerContextValue =>\n  useMixerPart(\"useMixerContext\");\n\n/** Focuses the same control on the strip before or after the event's. */\nexport const focusNeighbour = (\n  event: KeyboardEvent & { currentTarget: HTMLElement },\n  direction: number\n): boolean => {\n  const target = event.target as HTMLElement;\n  const strip = target.closest<HTMLElement>(STRIP_SELECTOR);\n  if (!strip) {\n    return false;\n  }\n  const container = event.currentTarget;\n  const strips = [...container.querySelectorAll<HTMLElement>(STRIP_SELECTOR)];\n  const neighbour = strips[strips.indexOf(strip) + direction];\n  if (!neighbour) {\n    return false;\n  }\n  const slot = target.closest<HTMLElement>(\"[data-slot]\")?.dataset.slot;\n  const match = slot\n    ? neighbour.querySelector<HTMLElement>(`[data-slot='${slot}']`)\n    : null;\n  const focusTarget = match?.matches(FOCUSABLE)\n    ? match\n    : (match?.querySelector<HTMLElement>(FOCUSABLE) ??\n      neighbour.querySelector<HTMLElement>(FOCUSABLE));\n  if (!focusTarget) {\n    return false;\n  }\n  focusTarget.focus();\n  return true;\n};\n",
+			"type": "registry:ui",
+			"target": "mixer/context.ts"
+		},
+		{
+			"content": "import Actions from \"./mixer-actions.svelte\";\nimport Channels from \"./mixer-channels.svelte\";\nimport Empty from \"./mixer-empty.svelte\";\nimport Header from \"./mixer-header.svelte\";\nimport Master from \"./mixer-master.svelte\";\nimport Separator from \"./mixer-separator.svelte\";\nimport Title from \"./mixer-title.svelte\";\nimport Root from \"./mixer.svelte\";\n\nexport { useMixerContext } from \"./context.js\";\nexport type { MixerContextValue } from \"./context.js\";\nexport type { MixerProps } from \"./mixer.svelte\";\nexport type { MixerChannelsProps } from \"./mixer-channels.svelte\";\n\nexport {\n  Actions,\n  Actions as MixerActions,\n  Channels,\n  Channels as MixerChannels,\n  Empty,\n  Empty as MixerEmpty,\n  Header,\n  Header as MixerHeader,\n  Master,\n  Master as MixerMaster,\n  Root,\n  Root as Mixer,\n  Separator,\n  Separator as MixerSeparator,\n  Title,\n  Title as MixerTitle,\n};\n",
+			"type": "registry:ui",
+			"target": "mixer/index.ts"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import type { HTMLAttributes } from \"svelte/elements\";\n\n  import { cn } from \"$UTILS$.js\";\n  import type { WithElementRef } from \"$UTILS$.js\";\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    children,\n    ...restProps\n  }: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n</script>\n\n<div\n  bind:this={ref}\n  class={cn(\"flex items-center gap-1\", className)}\n  data-slot=\"mixer-actions\"\n  {...restProps}\n>\n  {@render children?.()}\n</div>\n",
+			"type": "registry:ui",
+			"target": "mixer/mixer-actions.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\" module>\n  import type { HTMLAttributes } from \"svelte/elements\";\n\n  import type { WithElementRef } from \"$UTILS$.js\";\n\n  export interface MixerChannelsProps extends WithElementRef<\n    HTMLAttributes<HTMLDivElement>\n  > {\n    /** Scroll along the strip axis when strips overflow. Default true. */\n    scrollable?: boolean;\n  }\n</script>\n\n<script lang=\"ts\">\n  import { cn } from \"$UTILS$.js\";\n\n  import { focusNeighbour, useMixerPart } from \"./context.js\";\n\n  let {\n    scrollable = true,\n    ref = $bindable(null),\n    class: className,\n    children,\n    onkeydowncapture,\n    ...restProps\n  }: MixerChannelsProps = $props();\n\n  const mixer = useMixerPart(\"MixerChannels\");\n\n  const handleKeyDown = (\n    event: KeyboardEvent & { currentTarget: EventTarget & HTMLDivElement }\n  ) => {\n    onkeydowncapture?.(event);\n    if (event.defaultPrevented || !(event.ctrlKey || event.metaKey)) {\n      return;\n    }\n    const horizontal = mixer.orientation === \"horizontal\";\n    const previous = horizontal ? \"ArrowUp\" : \"ArrowLeft\";\n    const next = horizontal ? \"ArrowDown\" : \"ArrowRight\";\n    let direction = 0;\n    if (event.key === previous) {\n      direction = -1;\n    } else if (event.key === next) {\n      direction = 1;\n    }\n    if (direction !== 0 && focusNeighbour(event, direction)) {\n      event.preventDefault();\n      event.stopPropagation();\n    }\n  };\n</script>\n\n<div\n  bind:this={ref}\n  class={cn(\n    \"flex min-h-0 min-w-0 gap-(--mixer-gap) [grid-area:channels]\",\n    mixer.orientation === \"horizontal\" ? \"flex-col\" : \"flex-row\",\n    scrollable &&\n      (mixer.orientation === \"horizontal\"\n        ? \"overflow-y-auto\"\n        : \"overflow-x-auto\"),\n    \"empty:hidden\",\n    className\n  )}\n  data-slot=\"mixer-channels\"\n  onkeydowncapture={handleKeyDown}\n  {...restProps}\n>\n  {@render children?.()}\n</div>\n",
+			"type": "registry:ui",
+			"target": "mixer/mixer-channels.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import type { HTMLAttributes } from \"svelte/elements\";\n\n  import { cn } from \"$UTILS$.js\";\n  import type { WithElementRef } from \"$UTILS$.js\";\n\n  import { useMixerPart } from \"./context.js\";\n\n  /** Shown when `MixerChannels` renders nothing. */\n  let {\n    ref = $bindable(null),\n    class: className,\n    children,\n    ...restProps\n  }: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n\n  useMixerPart(\"MixerEmpty\");\n</script>\n\n<div\n  bind:this={ref}\n  class={cn(\n    \"hidden min-h-24 items-center justify-center rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground [grid-area:channels] group-has-[[data-slot=mixer-channels]:empty]/mixer:flex\",\n    className\n  )}\n  data-slot=\"mixer-empty\"\n  {...restProps}\n>\n  {@render children?.()}\n</div>\n",
+			"type": "registry:ui",
+			"target": "mixer/mixer-empty.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import type { HTMLAttributes } from \"svelte/elements\";\n\n  import { cn } from \"$UTILS$.js\";\n  import type { WithElementRef } from \"$UTILS$.js\";\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    children,\n    ...restProps\n  }: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n</script>\n\n<div\n  bind:this={ref}\n  class={cn(\"flex min-w-0 items-center gap-2 [grid-area:header]\", className)}\n  data-slot=\"mixer-header\"\n  {...restProps}\n>\n  {@render children?.()}\n</div>\n",
+			"type": "registry:ui",
+			"target": "mixer/mixer-header.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import type { HTMLAttributes } from \"svelte/elements\";\n\n  import { cn } from \"$UTILS$.js\";\n  import type { WithElementRef } from \"$UTILS$.js\";\n\n  import { useMixerPart } from \"./context.js\";\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    children,\n    ...restProps\n  }: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n\n  const mixer = useMixerPart(\"MixerMaster\");\n</script>\n\n<div\n  bind:this={ref}\n  class={cn(\n    \"flex min-h-0 min-w-0 [grid-area:master]\",\n    mixer.orientation === \"horizontal\" ? \"flex-col\" : \"flex-row\",\n    className\n  )}\n  data-slot=\"mixer-master\"\n  {...restProps}\n>\n  {@render children?.()}\n</div>\n",
+			"type": "registry:ui",
+			"target": "mixer/mixer-master.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import type { HTMLAttributes } from \"svelte/elements\";\n\n  import { cn } from \"$UTILS$.js\";\n  import type { WithElementRef } from \"$UTILS$.js\";\n\n  import { useMixerPart } from \"./context.js\";\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    children,\n    ...restProps\n  }: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n\n  const mixer = useMixerPart(\"MixerSeparator\");\n</script>\n\n<div\n  bind:this={ref}\n  aria-hidden=\"true\"\n  class={cn(\n    \"shrink-0 bg-border [grid-area:separator]\",\n    mixer.orientation === \"horizontal\" ? \"h-px w-full\" : \"h-full w-px\",\n    className\n  )}\n  data-slot=\"mixer-separator\"\n  {...restProps}\n>\n  {@render children?.()}\n</div>\n",
+			"type": "registry:ui",
+			"target": "mixer/mixer-separator.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import type { HTMLAttributes } from \"svelte/elements\";\n\n  import { cn } from \"$UTILS$.js\";\n  import type { WithElementRef } from \"$UTILS$.js\";\n\n  import { useMixerPart } from \"./context.js\";\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    children,\n    ...restProps\n  }: WithElementRef<HTMLAttributes<HTMLHeadingElement>> = $props();\n\n  const mixer = useMixerPart(\"MixerTitle\");\n</script>\n\n<h2\n  bind:this={ref}\n  class={cn(\"font-heading mr-auto text-base font-medium\", className)}\n  data-slot=\"mixer-title\"\n  id={mixer.titleId}\n  {...restProps}\n>\n  {@render children?.()}\n</h2>\n",
+			"type": "registry:ui",
+			"target": "mixer/mixer-title.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\" module>\n  import type { HTMLAttributes } from \"svelte/elements\";\n\n  import type { AudioSize } from \"$HOOKS$/use-audio-config.svelte.js\";\n  import type { BallisticsInput } from \"$LIB$/audio/ballistics.js\";\n  import type {\n    MeterZone,\n    Orientation,\n  } from \"$LIB$/audio/types.js\";\n  import type { WithElementRef } from \"$UTILS$.js\";\n\n  export interface MixerProps extends WithElementRef<\n    HTMLAttributes<HTMLDivElement>\n  > {\n    /**\n     * `horizontal` stacks row strips; `vertical` lays console strips side by\n     * side. Default `horizontal`.\n     */\n    orientation?: Orientation;\n    size?: AudioSize;\n    /** Shared meter range. */\n    minDb?: number;\n    maxDb?: number;\n    /** Shared meter zones. */\n    zones?: MeterZone[];\n    /** Shared meter movement. */\n    ballistics?: BallisticsInput;\n    disabled?: boolean;\n  }\n</script>\n\n<script lang=\"ts\">\n  import { setAudioConfig } from \"$HOOKS$/use-audio-config.svelte.js\";\n  import { cn } from \"$UTILS$.js\";\n\n  import { setMixer } from \"./context.js\";\n\n  let {\n    orientation = \"horizontal\",\n    size,\n    minDb,\n    maxDb,\n    zones,\n    ballistics,\n    disabled,\n    ref = $bindable(null),\n    class: className,\n    children,\n    ...restProps\n  }: MixerProps = $props();\n\n  const titleId = $props.id();\n  const stripOrientation = $derived<Orientation>(\n    orientation === \"horizontal\" ? \"horizontal\" : \"vertical\"\n  );\n\n  setMixer({\n    get orientation() {\n      return orientation;\n    },\n    titleId,\n  });\n\n  setAudioConfig(() => ({\n    ballistics,\n    disabled,\n    maxDb,\n    minDb,\n    orientation: stripOrientation,\n    size,\n    zones,\n  }));\n</script>\n\n<div\n  bind:this={ref}\n  aria-labelledby={titleId}\n  class={cn(\n    \"group/mixer grid min-w-0 gap-3 [--mixer-gap:0.5rem]\",\n    orientation === \"horizontal\"\n      ? \"grid-cols-1 [grid-template-areas:'header'_'channels'_'separator'_'master']\"\n      : \"grid-cols-[minmax(0,1fr)_auto_auto] grid-rows-[auto_minmax(0,1fr)] [grid-template-areas:'header_header_header'_'channels_separator_master']\",\n    className\n  )}\n  data-orientation={orientation}\n  data-size={size}\n  data-slot=\"mixer\"\n  role=\"group\"\n  {...restProps}\n>\n  {@render children?.()}\n</div>\n",
+			"type": "registry:ui",
+			"target": "mixer/mixer.svelte"
+		}
+	]
+}

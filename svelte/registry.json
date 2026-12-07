@@ -712,6 +712,64 @@
       ]
     },
     {
+      "name": "audio-device-select",
+      "type": "registry:ui",
+      "title": "Audio Device Select",
+      "description": "A microphone, speaker or source picker with loading, permission, None and disconnected-device states, and a slot for a live preview.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/audio-device-select/audio-device-select-content.svelte",
+          "target": "audio-device-select/audio-device-select-content.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-device-select/audio-device-select-item.svelte",
+          "target": "audio-device-select/audio-device-select-item.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-device-select/audio-device-select-permission.svelte",
+          "target": "audio-device-select/audio-device-select-permission.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-device-select/audio-device-select-preview.svelte",
+          "target": "audio-device-select/audio-device-select-preview.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-device-select/audio-device-select-trigger.svelte",
+          "target": "audio-device-select/audio-device-select-trigger.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-device-select/audio-device-select-value.svelte",
+          "target": "audio-device-select/audio-device-select-value.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-device-select/audio-device-select.svelte",
+          "target": "audio-device-select/audio-device-select.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-device-select/context.ts",
+          "target": "audio-device-select/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-device-select/index.ts",
+          "target": "audio-device-select/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "use-mixer",
       "type": "registry:hook",
       "title": "useMixer",
@@ -755,6 +813,161 @@
           "path": "src/lib/registry/hooks/use-web-audio-mixer.core.ts",
           "target": "use-web-audio-mixer.core.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "channel-strip",
+      "type": "registry:ui",
+      "title": "Channel Strip",
+      "description": "One channel of a mixer: header, status, meter, fader, value, controls and a notice, as a row or a console strip. The master strip is a variant.",
+      "dependencies": [
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "badge",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/channel-strip/channel-strip-actions.svelte",
+          "target": "channel-strip/channel-strip-actions.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-strip/channel-strip-controls.svelte",
+          "target": "channel-strip/channel-strip-controls.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-strip/channel-strip-description.svelte",
+          "target": "channel-strip/channel-strip-description.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-strip/channel-strip-fader.svelte",
+          "target": "channel-strip/channel-strip-fader.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-strip/channel-strip-header.svelte",
+          "target": "channel-strip/channel-strip-header.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-strip/channel-strip-icon.svelte",
+          "target": "channel-strip/channel-strip-icon.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-strip/channel-strip-meter.svelte",
+          "target": "channel-strip/channel-strip-meter.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-strip/channel-strip-notice.svelte",
+          "target": "channel-strip/channel-strip-notice.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-strip/channel-strip-status.svelte",
+          "target": "channel-strip/channel-strip-status.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-strip/channel-strip-text.svelte",
+          "target": "channel-strip/channel-strip-text.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-strip/channel-strip-title.svelte",
+          "target": "channel-strip/channel-strip-title.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-strip/channel-strip-value.svelte",
+          "target": "channel-strip/channel-strip-value.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-strip/channel-strip.svelte",
+          "target": "channel-strip/channel-strip.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-strip/context.ts",
+          "target": "channel-strip/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/channel-strip/index.ts",
+          "target": "channel-strip/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mixer",
+      "type": "registry:ui",
+      "title": "Mixer",
+      "description": "The container for channel strips: shared meter settings, keyboard navigation between strips, a master area and an empty state.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/channel-strip.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/mixer/context.ts",
+          "target": "mixer/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/mixer/index.ts",
+          "target": "mixer/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/mixer/mixer-actions.svelte",
+          "target": "mixer/mixer-actions.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/mixer/mixer-channels.svelte",
+          "target": "mixer/mixer-channels.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/mixer/mixer-empty.svelte",
+          "target": "mixer/mixer-empty.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/mixer/mixer-header.svelte",
+          "target": "mixer/mixer-header.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/mixer/mixer-master.svelte",
+          "target": "mixer/mixer-master.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/mixer/mixer-separator.svelte",
+          "target": "mixer/mixer-separator.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/mixer/mixer-title.svelte",
+          "target": "mixer/mixer-title.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/mixer/mixer.svelte",
+          "target": "mixer/mixer.svelte",
+          "type": "registry:ui"
         }
       ]
     },
@@ -824,6 +1037,188 @@
           "path": "src/lib/registry/hooks/use-waveform-data.core.ts",
           "target": "use-waveform-data.core.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "waveform",
+      "type": "registry:ui",
+      "title": "Waveform",
+      "description": "A static waveform of a clip with a smooth playhead, seeking by pointer and keyboard, hover time, draggable regions and markers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-visibility.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/waveform/context.ts",
+          "target": "waveform/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/waveform/index.ts",
+          "target": "waveform/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/waveform/painter.ts",
+          "target": "waveform/painter.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/waveform/waveform-canvas.svelte",
+          "target": "waveform/waveform-canvas.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/waveform/waveform-cursor.svelte",
+          "target": "waveform/waveform-cursor.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/waveform/waveform-hover.svelte",
+          "target": "waveform/waveform-hover.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/waveform/waveform-marker.svelte",
+          "target": "waveform/waveform-marker.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/waveform/waveform-region.svelte",
+          "target": "waveform/waveform-region.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/waveform/waveform.svelte",
+          "target": "waveform/waveform.svelte",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "track-list",
+      "type": "registry:ui",
+      "title": "Track List",
+      "description": "A list of tracks with active and playing states, arrow-key navigation and slots for artwork, duration and actions.",
+      "dependencies": [
+        "tailwind-variants"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/track-list/context.ts",
+          "target": "track-list/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/track-list/index.ts",
+          "target": "track-list/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/track-list/track-list-item-actions.svelte",
+          "target": "track-list/track-list-item-actions.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/track-list/track-list-item-artwork.svelte",
+          "target": "track-list/track-list-item-artwork.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/track-list/track-list-item-content.svelte",
+          "target": "track-list/track-list-item-content.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/track-list/track-list-item-description.svelte",
+          "target": "track-list/track-list-item-description.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/track-list/track-list-item-duration.svelte",
+          "target": "track-list/track-list-item-duration.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/track-list/track-list-item-index.svelte",
+          "target": "track-list/track-list-item-index.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/track-list/track-list-item-title.svelte",
+          "target": "track-list/track-list-item-title.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/track-list/track-list-item.svelte",
+          "target": "track-list/track-list-item.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/track-list/track-list.svelte",
+          "target": "track-list/track-list.svelte",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sound-pad",
+      "type": "registry:ui",
+      "title": "Sound Pad",
+      "description": "A trigger pad with one-shot, toggle, hold and loop modes, a hotkey, playback progress and an accent colour, plus a grid with hotkeys and arrow navigation.",
+      "dependencies": [
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "kbd",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/sound-pad/context.ts",
+          "target": "sound-pad/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/sound-pad/index.ts",
+          "target": "sound-pad/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/sound-pad/sound-pad-grid.svelte",
+          "target": "sound-pad/sound-pad-grid.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/sound-pad/sound-pad-icon.svelte",
+          "target": "sound-pad/sound-pad-icon.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/sound-pad/sound-pad-label.svelte",
+          "target": "sound-pad/sound-pad-label.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/sound-pad/sound-pad-progress.svelte",
+          "target": "sound-pad/sound-pad-progress.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/sound-pad/sound-pad-shortcut.svelte",
+          "target": "sound-pad/sound-pad-shortcut.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/sound-pad/sound-pad.svelte",
+          "target": "sound-pad/sound-pad.svelte",
+          "type": "registry:ui"
         }
       ]
     },

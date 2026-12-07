@@ -286,6 +286,18 @@
 		"relativeUrl": "live-waveform.json"
 	},
 	{
+		"name": "audio-device-select",
+		"title": "Audio Device Select",
+		"type": "registry:ui",
+		"description": "A microphone, speaker or source picker with loading, permission, None and disconnected-device states, and a slot for a live preview.",
+		"dependencies": [],
+		"registryDependencies": [
+			"button",
+			"select"
+		],
+		"relativeUrl": "audio-device-select.json"
+	},
+	{
 		"name": "use-mixer",
 		"title": "useMixer",
 		"type": "registry:hook",
@@ -309,6 +321,34 @@
 			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-mixer.json"
 		],
 		"relativeUrl": "use-web-audio-mixer.json"
+	},
+	{
+		"name": "channel-strip",
+		"title": "Channel Strip",
+		"type": "registry:ui",
+		"description": "One channel of a mixer: header, status, meter, fader, value, controls and a notice, as a row or a console strip. The master strip is a variant.",
+		"dependencies": [
+			"tailwind-variants"
+		],
+		"registryDependencies": [
+			"badge",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json"
+		],
+		"relativeUrl": "channel-strip.json"
+	},
+	{
+		"name": "mixer",
+		"title": "Mixer",
+		"type": "registry:ui",
+		"description": "The container for channel strips: shared meter settings, keyboard navigation between strips, a master area and an empty state.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/channel-strip.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-config.json"
+		],
+		"relativeUrl": "mixer.json"
 	},
 	{
 		"name": "use-audio-player",
@@ -345,6 +385,45 @@
 			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-sound.json"
 		],
 		"relativeUrl": "use-waveform-data.json"
+	},
+	{
+		"name": "waveform",
+		"title": "Waveform",
+		"type": "registry:ui",
+		"description": "A static waveform of a clip with a smooth playhead, seeking by pointer and keyboard, hover time, draggable regions and markers.",
+		"dependencies": [],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-visibility.json"
+		],
+		"relativeUrl": "waveform.json"
+	},
+	{
+		"name": "track-list",
+		"title": "Track List",
+		"type": "registry:ui",
+		"description": "A list of tracks with active and playing states, arrow-key navigation and slots for artwork, duration and actions.",
+		"dependencies": [
+			"tailwind-variants"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "track-list.json"
+	},
+	{
+		"name": "sound-pad",
+		"title": "Sound Pad",
+		"type": "registry:ui",
+		"description": "A trigger pad with one-shot, toggle, hold and loop modes, a hotkey, playback progress and an accent colour, plus a grid with hotkeys and arrow navigation.",
+		"dependencies": [
+			"tailwind-variants"
+		],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"kbd",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json"
+		],
+		"relativeUrl": "sound-pad.json"
 	},
 	{
 		"name": "spectrum",

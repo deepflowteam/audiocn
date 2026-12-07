@@ -1,0 +1,70 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "track-list",
+	"title": "Track List",
+	"type": "registry:ui",
+	"description": "A list of tracks with active and playing states, arrow-key navigation and slots for artwork, duration and actions.",
+	"dependencies": [
+		"tailwind-variants"
+	],
+	"devDependencies": [
+		"tailwind-variants@^3.3.1"
+	],
+	"files": [
+		{
+			"content": "import { createContext } from \"svelte\";\nimport { tv } from \"tailwind-variants\";\nimport type { VariantProps } from \"tailwind-variants\";\n\nexport const ITEM_SELECTOR =\n  \"[data-slot='track-list-item']:not([data-disabled])\";\n\nexport interface TrackListItemContextValue {\n  readonly active: boolean;\n  readonly playing: boolean;\n}\n\nconst NO_ITEM: TrackListItemContextValue = { active: false, playing: false };\n\nconst [getTrackListItem, setTrackListItem] =\n  createContext<TrackListItemContextValue>();\n\nexport { setTrackListItem };\n\n/** The surrounding item's state, or inactive outside one. */\nexport const useTrackListItem = (): TrackListItemContextValue => {\n  try {\n    return getTrackListItem();\n  } catch {\n    return NO_ITEM;\n  }\n};\n\nexport const trackListVariants = tv({\n  base: \"group/track-list flex w-full flex-col\",\n  defaultVariants: { size: \"default\", variant: \"default\" },\n  variants: {\n    size: {\n      default: \"gap-0.5 [--track-row-height:3rem]\",\n      lg: \"gap-1 [--track-row-height:3.5rem]\",\n      sm: \"gap-0 [--track-row-height:2.25rem]\",\n    },\n    variant: {\n      default: \"\",\n      outline: \"rounded-xl border p-1\",\n    },\n  },\n});\n\nexport type TrackListSize = NonNullable<\n  VariantProps<typeof trackListVariants>[\"size\"]\n>;\nexport type TrackListVariant = NonNullable<\n  VariantProps<typeof trackListVariants>[\"variant\"]\n>;\n\nexport const moveFocus = (\n  event: KeyboardEvent & { currentTarget: HTMLElement }\n): void => {\n  const items = [\n    ...event.currentTarget.querySelectorAll<HTMLElement>(ITEM_SELECTOR),\n  ];\n  const current = (event.target as HTMLElement).closest<HTMLElement>(\n    ITEM_SELECTOR\n  );\n  if (!current || current !== event.target) {\n    return;\n  }\n  const index = items.indexOf(current);\n  const targets: Record<string, number> = {\n    ArrowDown: index + 1,\n    ArrowUp: index - 1,\n    End: items.length - 1,\n    Home: 0,\n  };\n  const targetIndex = targets[event.key];\n  const next = targetIndex === undefined ? undefined : items[targetIndex];\n  if (next) {\n    event.preventDefault();\n    next.focus();\n  }\n};\n",
+			"type": "registry:ui",
+			"target": "track-list/context.ts"
+		},
+		{
+			"content": "import ItemActions from \"./track-list-item-actions.svelte\";\nimport ItemArtwork from \"./track-list-item-artwork.svelte\";\nimport ItemContent from \"./track-list-item-content.svelte\";\nimport ItemDescription from \"./track-list-item-description.svelte\";\nimport ItemDuration from \"./track-list-item-duration.svelte\";\nimport ItemIndex from \"./track-list-item-index.svelte\";\nimport ItemTitle from \"./track-list-item-title.svelte\";\nimport Item from \"./track-list-item.svelte\";\nimport Root from \"./track-list.svelte\";\n\nexport { trackListVariants } from \"./context.js\";\nexport type { TrackListSize, TrackListVariant } from \"./context.js\";\nexport type { TrackListProps } from \"./track-list.svelte\";\nexport type { TrackListItemProps } from \"./track-list-item.svelte\";\n\nexport {\n  Item,\n  Item as TrackListItem,\n  ItemActions,\n  ItemActions as TrackListItemActions,\n  ItemArtwork,\n  ItemArtwork as TrackListItemArtwork,\n  ItemContent,\n  ItemContent as TrackListItemContent,\n  ItemDescription,\n  ItemDescription as TrackListItemDescription,\n  ItemDuration,\n  ItemDuration as TrackListItemDuration,\n  ItemIndex,\n  ItemIndex as TrackListItemIndex,\n  ItemTitle,\n  ItemTitle as TrackListItemTitle,\n  Root,\n  Root as TrackList,\n};\n",
+			"type": "registry:ui",
+			"target": "track-list/index.ts"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import type { HTMLAttributes } from \"svelte/elements\";\n\n  import { cn } from \"$UTILS$.js\";\n  import type { WithElementRef } from \"$UTILS$.js\";\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    children,\n    ...restProps\n  }: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n</script>\n\n<div\n  bind:this={ref}\n  class={cn(\"flex shrink-0 items-center gap-1\", className)}\n  data-slot=\"track-list-item-actions\"\n  {...restProps}\n>\n  {@render children?.()}\n</div>\n",
+			"type": "registry:ui",
+			"target": "track-list/track-list-item-actions.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import type { HTMLImgAttributes } from \"svelte/elements\";\n\n  import { cn } from \"$UTILS$.js\";\n  import type { WithElementRef } from \"$UTILS$.js\";\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    alt = \"\",\n    ...restProps\n  }: WithElementRef<HTMLImgAttributes, HTMLImageElement> = $props();\n</script>\n\n<img\n  bind:this={ref}\n  {alt}\n  class={cn(\"size-9 shrink-0 rounded-md bg-muted object-cover\", className)}\n  data-slot=\"track-list-item-artwork\"\n  {...restProps}\n/>\n",
+			"type": "registry:ui",
+			"target": "track-list/track-list-item-artwork.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import type { HTMLAttributes } from \"svelte/elements\";\n\n  import { cn } from \"$UTILS$.js\";\n  import type { WithElementRef } from \"$UTILS$.js\";\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    children,\n    ...restProps\n  }: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n</script>\n\n<div\n  bind:this={ref}\n  class={cn(\"flex min-w-0 flex-1 flex-col\", className)}\n  data-slot=\"track-list-item-content\"\n  {...restProps}\n>\n  {@render children?.()}\n</div>\n",
+			"type": "registry:ui",
+			"target": "track-list/track-list-item-content.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import type { HTMLAttributes } from \"svelte/elements\";\n\n  import { cn } from \"$UTILS$.js\";\n  import type { WithElementRef } from \"$UTILS$.js\";\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    children,\n    ...restProps\n  }: WithElementRef<HTMLAttributes<HTMLSpanElement>> = $props();\n</script>\n\n<span\n  bind:this={ref}\n  class={cn(\"truncate text-xs text-muted-foreground\", className)}\n  data-slot=\"track-list-item-description\"\n  {...restProps}\n>\n  {@render children?.()}\n</span>\n",
+			"type": "registry:ui",
+			"target": "track-list/track-list-item-description.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import type { HTMLAttributes } from \"svelte/elements\";\n\n  import { cn } from \"$UTILS$.js\";\n  import type { WithElementRef } from \"$UTILS$.js\";\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    children,\n    ...restProps\n  }: WithElementRef<HTMLAttributes<HTMLSpanElement>> = $props();\n</script>\n\n<span\n  bind:this={ref}\n  class={cn(\n    \"shrink-0 font-mono text-xs text-muted-foreground tabular-nums\",\n    className\n  )}\n  data-slot=\"track-list-item-duration\"\n  {...restProps}\n>\n  {@render children?.()}\n</span>\n",
+			"type": "registry:ui",
+			"target": "track-list/track-list-item-duration.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import type { HTMLAttributes } from \"svelte/elements\";\n\n  import { cn } from \"$UTILS$.js\";\n  import type { WithElementRef } from \"$UTILS$.js\";\n\n  import { useTrackListItem } from \"./context.js\";\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    children,\n    ...restProps\n  }: WithElementRef<HTMLAttributes<HTMLSpanElement>> = $props();\n\n  const item = useTrackListItem();\n</script>\n\n<span\n  bind:this={ref}\n  class={cn(\n    \"flex w-5 shrink-0 items-center justify-center font-mono text-xs text-muted-foreground tabular-nums group-data-active/track-list-item:text-primary\",\n    className\n  )}\n  data-slot=\"track-list-item-index\"\n  {...restProps}\n>\n  {#if item.playing}\n    <span aria-label=\"Playing\" class=\"flex h-3 items-end gap-px\" role=\"img\">\n      <span\n        class=\"h-3 w-0.5 animate-pulse rounded-full bg-current motion-reduce:animate-none\"\n      ></span>\n      <span\n        class=\"h-2 w-0.5 animate-pulse rounded-full bg-current [animation-delay:200ms] motion-reduce:animate-none\"\n      ></span>\n      <span\n        class=\"h-2.5 w-0.5 animate-pulse rounded-full bg-current [animation-delay:400ms] motion-reduce:animate-none\"\n      ></span>\n    </span>\n  {:else}\n    {@render children?.()}\n  {/if}\n</span>\n",
+			"type": "registry:ui",
+			"target": "track-list/track-list-item-index.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import type { HTMLAttributes } from \"svelte/elements\";\n\n  import { cn } from \"$UTILS$.js\";\n  import type { WithElementRef } from \"$UTILS$.js\";\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    children,\n    ...restProps\n  }: WithElementRef<HTMLAttributes<HTMLSpanElement>> = $props();\n</script>\n\n<span\n  bind:this={ref}\n  class={cn(\n    \"truncate font-medium group-data-active/track-list-item:text-primary\",\n    className\n  )}\n  data-slot=\"track-list-item-title\"\n  {...restProps}\n>\n  {@render children?.()}\n</span>\n",
+			"type": "registry:ui",
+			"target": "track-list/track-list-item-title.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\" module>\n  import type { Snippet } from \"svelte\";\n  import type { HTMLLiAttributes } from \"svelte/elements\";\n\n  import type { WithElementRef } from \"$UTILS$.js\";\n\n  export interface TrackListItemProps extends WithElementRef<\n    HTMLLiAttributes,\n    HTMLLIElement\n  > {\n    /** The current track. */\n    active?: boolean;\n    /** The current track, playing. */\n    playing?: boolean;\n    disabled?: boolean;\n    /** Click, Enter or Space. */\n    onSelect?: () => void;\n    /**\n     * Render your own element instead of the `<li>`: spread `props` on it and\n     * render `content` (the children) inside it. The counterpart of React's\n     * `render` prop.\n     */\n    child?: Snippet<[{ props: Record<string, unknown>; content: Snippet }]>;\n  }\n</script>\n\n<script lang=\"ts\">\n  import { cn } from \"$UTILS$.js\";\n\n  import { setTrackListItem } from \"./context.js\";\n\n  let {\n    active = false,\n    playing = false,\n    disabled = false,\n    onSelect,\n    ref = $bindable(null),\n    child,\n    class: className,\n    children,\n    onclick,\n    onkeydown,\n    ...restProps\n  }: TrackListItemProps = $props();\n\n  setTrackListItem({\n    get active() {\n      return active;\n    },\n    get playing() {\n      return playing;\n    },\n  });\n\n  // Like Base UI's mergeProps: the caller's handler runs first, then the item's.\n  const handleClick = (\n    event: MouseEvent & { currentTarget: EventTarget & HTMLLIElement }\n  ) => {\n    onclick?.(event);\n    const interactive = (event.target as HTMLElement).closest(\n      \"button, a, input\"\n    );\n    if (!disabled && (!interactive || interactive === event.currentTarget)) {\n      onSelect?.();\n    }\n  };\n\n  const handleKeyDown = (\n    event: KeyboardEvent & { currentTarget: EventTarget & HTMLLIElement }\n  ) => {\n    onkeydown?.(event);\n    if (event.target !== event.currentTarget || disabled) {\n      return;\n    }\n    if (event.key === \"Enter\" || event.key === \" \") {\n      event.preventDefault();\n      onSelect?.();\n    }\n  };\n\n  // Base UI's state attributes come first, so the caller's props win.\n  const mergedProps = $derived({\n    \"data-active\": active ? \"\" : undefined,\n    \"data-disabled\": disabled ? \"\" : undefined,\n    \"data-playing\": playing ? \"\" : undefined,\n    \"data-slot\": \"track-list-item\",\n    \"aria-current\": active ? (\"true\" as const) : undefined,\n    \"aria-disabled\": disabled || undefined,\n    class: cn(\n      \"group/track-list-item hover:bg-muted/60 focus-visible:ring-ring/30 data-active:bg-muted relative flex min-h-(--track-row-height) cursor-default items-center gap-3 rounded-lg px-2 text-sm transition-colors outline-none focus-visible:ring-3 data-disabled:opacity-50\",\n      className\n    ),\n    tabindex: disabled ? -1 : 0,\n    ...restProps,\n    onclick: handleClick,\n    onkeydown: handleKeyDown,\n  });\n</script>\n\n{#snippet content()}\n  {@render children?.()}\n{/snippet}\n\n{#if child}\n  {@render child({ content, props: mergedProps })}\n{:else}\n  <li bind:this={ref} {...mergedProps}>\n    {@render content()}\n  </li>\n{/if}\n",
+			"type": "registry:ui",
+			"target": "track-list/track-list-item.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\" module>\n  import type { HTMLAttributes } from \"svelte/elements\";\n\n  import type { WithElementRef } from \"$UTILS$.js\";\n\n  import type { TrackListSize, TrackListVariant } from \"./context.js\";\n\n  export interface TrackListProps extends WithElementRef<\n    HTMLAttributes<HTMLUListElement>,\n    HTMLUListElement\n  > {\n    size?: TrackListSize;\n    variant?: TrackListVariant;\n  }\n</script>\n\n<script lang=\"ts\">\n  import { cn } from \"$UTILS$.js\";\n\n  import { moveFocus, trackListVariants } from \"./context.js\";\n\n  let {\n    size = \"default\",\n    variant = \"default\",\n    ref = $bindable(null),\n    class: className,\n    children,\n    onkeydown,\n    ...restProps\n  }: TrackListProps = $props();\n</script>\n\n<ul\n  bind:this={ref}\n  class={cn(trackListVariants({ size, variant }), className)}\n  data-size={size}\n  data-slot=\"track-list\"\n  onkeydown={(event) => {\n    onkeydown?.(event);\n    if (!event.defaultPrevented) {\n      moveFocus(event);\n    }\n  }}\n  {...restProps}\n>\n  {@render children?.()}\n</ul>\n",
+			"type": "registry:ui",
+			"target": "track-list/track-list.svelte"
+		}
+	]
+}
