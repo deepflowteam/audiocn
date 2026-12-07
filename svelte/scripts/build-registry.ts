@@ -38,7 +38,9 @@ const EXTRA_FILES: Record<string, string[]> = {
 };
 
 const TEST_FILE = /\.test\.ts$|__tests__/;
-const IMPORT_SPECIFIER = /(?:from|import)\s*\(?\s*["']([^"']+)["']/g;
+// `from` needs whitespace before the quote, so string literals such as
+// `"from" | "to"` are not read as imports.
+const IMPORT_SPECIFIER = /(?:\bfrom\s+|\bimport\s*\(?\s*)["']([^"']+)["']/g;
 /** Imports every shadcn-svelte project already has. */
 const BUILTIN_PACKAGES = new Set(["svelte", "$lib", "$app", "cn"]);
 /**

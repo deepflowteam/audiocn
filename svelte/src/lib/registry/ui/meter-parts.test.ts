@@ -1,4 +1,4 @@
-// Ported from components/ui/meter-parts.test.tsx (BarVisualizer is not ported yet).
+// Ported from components/ui/meter-parts.test.tsx (the BarVisualizer cases live in bar-visualizer/bar-visualizer.test.ts).
 import { fireEvent, render, screen } from "@testing-library/svelte";
 import { flushSync } from "svelte";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
