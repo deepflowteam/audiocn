@@ -542,6 +542,22 @@
 		"relativeUrl": "waveform.json"
 	},
 	{
+		"name": "audio-player",
+		"title": "Audio Player",
+		"type": "registry:ui",
+		"description": "A composable audio player: transport, seek bar with buffering, time, volume, playback rate, loop and keyboard shortcuts.",
+		"dependencies": [
+			"bits-ui"
+		],
+		"registryDependencies": [
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-player.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+			"https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/volume-control.json"
+		],
+		"relativeUrl": "audio-player.json"
+	},
+	{
 		"name": "track-list",
 		"title": "Track List",
 		"type": "registry:ui",

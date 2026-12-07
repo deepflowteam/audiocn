@@ -1677,6 +1677,128 @@
       ]
     },
     {
+      "name": "audio-player",
+      "type": "registry:ui",
+      "title": "Audio Player",
+      "description": "A composable audio player: transport, seek bar with buffering, time, volume, playback rate, loop and keyboard shortcuts.",
+      "dependencies": [
+        "bits-ui"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/core.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-audio-player.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/use-frame-source.json",
+        "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/volume-control.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/registry/ui/audio-player/audio-player-artwork.svelte",
+          "target": "audio-player/audio-player-artwork.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/audio-player-controls.svelte",
+          "target": "audio-player/audio-player-controls.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/audio-player-description.svelte",
+          "target": "audio-player/audio-player-description.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/audio-player-loop.svelte",
+          "target": "audio-player/audio-player-loop.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/audio-player-next.svelte",
+          "target": "audio-player/audio-player-next.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/audio-player-play.svelte",
+          "target": "audio-player/audio-player-play.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/audio-player-previous.svelte",
+          "target": "audio-player/audio-player-previous.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/audio-player-rate.svelte",
+          "target": "audio-player/audio-player-rate.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/audio-player-seek.svelte",
+          "target": "audio-player/audio-player-seek.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/audio-player-skip-back.svelte",
+          "target": "audio-player/audio-player-skip-back.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/audio-player-skip-forward.svelte",
+          "target": "audio-player/audio-player-skip-forward.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/audio-player-time.svelte",
+          "target": "audio-player/audio-player-time.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/audio-player-title.svelte",
+          "target": "audio-player/audio-player-title.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/audio-player-volume.svelte",
+          "target": "audio-player/audio-player-volume.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/audio-player.svelte",
+          "target": "audio-player/audio-player.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/context.ts",
+          "target": "audio-player/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/index.ts",
+          "target": "audio-player/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/internal-player.svelte",
+          "target": "audio-player/internal-player.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/player-button.svelte",
+          "target": "audio-player/player-button.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/player-root.svelte",
+          "target": "audio-player/player-root.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/registry/ui/audio-player/slider-press.ts",
+          "target": "audio-player/slider-press.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "track-list",
       "type": "registry:ui",
       "title": "Track List",
