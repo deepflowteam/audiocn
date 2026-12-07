@@ -211,7 +211,8 @@ const main = () => {
         ported = false;
         break;
       }
-      files.push(...mapped);
+      // A block lists several React files that all map to its one folder.
+      files.push(...mapped.filter((path) => !files.includes(path)));
     }
     for (const extra of EXTRA_FILES[item.name] ?? []) {
       files.push(join(REGISTRY_DIR, extra));
