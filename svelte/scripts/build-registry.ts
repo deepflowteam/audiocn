@@ -41,6 +41,11 @@ const TEST_FILE = /\.test\.ts$|__tests__/;
 const IMPORT_SPECIFIER = /(?:from|import)\s*\(?\s*["']([^"']+)["']/g;
 /** Imports every shadcn-svelte project already has. */
 const BUILTIN_PACKAGES = new Set(["svelte", "$lib", "$app", "cn"]);
+/**
+ * Packages shadcn-svelte projects already carry. Listed without a range, so
+ * installing an item never moves the project's own version.
+ */
+const UNPINNED_PACKAGES = new Set(["bits-ui", "tailwind-variants"]);
 
 interface UpstreamFile {
   path: string;
@@ -270,7 +275,7 @@ const main = () => {
           `${item.name} imports ${name}, which svelte/package.json does not list.`
         );
       }
-      return `${name}@${range}`;
+      return UNPINNED_PACKAGES.has(name) ? name : `${name}@${range}`;
     });
 
     items.push({

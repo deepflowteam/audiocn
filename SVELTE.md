@@ -28,6 +28,12 @@ npx shadcn-svelte@latest add https://raw.githubusercontent.com/deepflowteam/audi
 
 Dependencies between audiocn items are full URLs to the same folder, so the CLI pulls in `core`, the hooks and the parts an item needs. Stock components (`button`, `select`, …) come from the official shadcn-svelte registry.
 
+Things to know when installing:
+
+- `core` adds the meter and channel colours to your global CSS, and the CLI asks before it changes that file, even with `-y`. Answer the prompt. Without a terminal (CI, scripts) the CLI exits 0 at that prompt without writing the CSS or installing packages; there, add `-o` as well, which also overwrites files you already have.
+- SvelteKit 3 projects use `#lib` instead of `$lib`. Pass `#lib` aliases to `shadcn-svelte init` (`--lib-alias '#lib' --utils-alias '#lib/utils' --hooks-alias '#lib/hooks' --components-alias '#lib/components' --ui-alias '#lib/components/ui'`), or keep `$lib` with `alias: { $lib: "src/lib" }` in the `sveltekit()` plugin options. Imports are rewritten either way.
+- The CLI also writes `--meter-clip: var(--meter-clip)`-style lines into `@theme inline` for the colours defined with `var()` or `color-mix()`. They are harmless: your `:root` and `.dark` values win.
+
 Then use it like the React version, with Svelte's compound-component style:
 
 ```svelte

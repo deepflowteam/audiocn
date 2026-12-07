@@ -342,7 +342,7 @@
       "title": "Level Meter",
       "description": "A peak and RMS level meter: mono or stereo, horizontal or vertical, solid, segmented or gradient, with zones, peak hold, a scale, a readout and a clip light.",
       "dependencies": [
-        "tailwind-variants@^3.3.1"
+        "tailwind-variants"
       ],
       "registryDependencies": [
         "https://raw.githubusercontent.com/deepflowteam/audiocn/main/svelte/static/r/clip-indicator.json",
